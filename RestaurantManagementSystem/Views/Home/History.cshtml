@@ -1,0 +1,288 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.HistoryViewModel
+@using RestaurantManagementSystem.Models
+@{
+    ViewBag.Title = "Lịch sử giao dịch";
+    Layout = "~/Views/Shared/_FrontendLayout.cshtml";
+}
+
+<section class="w-full bg-[#f9fafb] min-h-[80vh] pt-6 pb-20">
+    <div class="container mx-auto px-4 md:px-8 max-w-[1100px]">
+
+        <div class="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-gray-200 pb-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900 mb-1" id="page-title">Lịch sử đặt bàn</h1>
+                <p class="text-sm text-slate-500" id="page-desc">Quản lý và xem lại tất cả các đặt chỗ của bạn tại nhà hàng.</p>
+            </div>
+        </div>
+
+        <div class="flex gap-8 mb-8 border-b border-gray-100">
+            <button onclick="switchTab('tab-reservation', 'Lịch sử đặt bàn', 'Quản lý và xem lại tất cả các đặt chỗ của bạn tại nhà hàng.')" id="btn-reservation" class="pb-3 border-b-2 font-semibold text-[15px] transition-colors border-[#e85d2a] text-[#e85d2a]">
+                Lịch sử đặt bàn
+            </button>
+            <button onclick="switchTab('tab-order', 'Lịch sử đơn hàng', 'Xem lại lịch sử gọi món và trạng thái thanh toán của bạn.')" id="btn-order" class="pb-3 border-b-2 font-medium text-[15px] transition-colors border-transparent text-gray-500 hover:text-gray-700">
+                Lịch sử đơn hàng
+            </button>
+        </div>
+
+        @if (!Request.IsAuthenticated)
+        {
+            <div class="flex flex-col items-center justify-center py-20 text-center">
+                <a href="@Url.Action("Login", "Account")" class="inline-flex items-center justify-center rounded-lg shadow h-12 px-8 bg-[#e85d2a] hover:bg-[#c74d1f] text-white font-semibold transition-all">Đăng nhập để xem lịch sử</a>
+            </div>
+        }
+        else
+        {
+            <div id="tab-reservation" class="block">
+                @if (Model.Reservations != null && Model.Reservations.Any())
+                {
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        @foreach (var res in Model.Reservations)
+                        {
+                            bool isPending = res.Status == ReservationStatus.Pending;
+                            bool isConfirmed = res.Status == ReservationStatus.Confirmed;
+                            string statusColor = isPending ? "text-[#e85d2a] bg-orange-50" : (isConfirmed ? "text-emerald-600 bg-emerald-50" : "text-gray-500 bg-gray-100");
+                            string statusText = isPending ? "Chờ xác nhận" : (isConfirmed ? "Đã xác nhận" : "Đã hủy/Hoàn thành");
+
+                            <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.04)] flex flex-col hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] transition-all">
+                                <div class="flex justify-between items-center mb-5 border-b border-gray-50 pb-3">
+                                    <span class="px-2.5 py-1 text-[12px] font-semibold rounded @statusColor">@statusText</span>
+                                    <span class="text-[13px] text-gray-400 font-medium">#B-@res.ReservationId</span>
+                                </div>
+                                <div class="space-y-4 flex-grow mb-2">
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-orange-50/50 flex items-center justify-center text-orange-400 shrink-0">⏰</div>
+                                        <div>
+                                            <p class="text-[12px] text-gray-500 mb-0.5">Thời gian đến</p>
+                                            <p class="text-sm font-medium text-gray-800">@(res.ReservationTime.ToString(@"hh\:mm")), @(res.ReservationDate.ToString("dd/MM/yyyy"))</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-emerald-50/50 flex items-center justify-center text-emerald-400 shrink-0">📍</div>
+                                        <div>
+                                            <p class="text-[12px] text-gray-500 mb-0.5">Vị trí bàn</p>
+                                            <p class="text-sm font-medium text-gray-800">@(res.Table != null ? $"Bàn {res.Table.TableNumber}" : "Chờ xếp bàn")</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                @if (isPending)
+                                {
+                                    <div class="mt-4 flex gap-3">
+                                        <button onclick="remindAdmin(@res.ReservationId)" class="flex-1 py-2.5 bg-blue-50 text-blue-600 border border-blue-200 rounded-lg text-sm font-semibold">Liên hệ hỗ trợ</button>
+                                        <button onclick="confirmCancel(@res.ReservationId)" class="flex-1 py-2.5 bg-red-50 text-red-600 border border-red-200 rounded-lg text-sm font-semibold">Hủy đặt bàn</button>
+                                    </div>
+                                }
+                                else if (isConfirmed)
+                                {
+                                    <a href="@Url.Action("OrderForTable", "Home", new { reservationId = res.ReservationId })" class="w-full mt-4 bg-[#e85d2a] hover:bg-[#c74d1f] text-white py-2.5 rounded-lg text-sm font-semibold flex items-center justify-center">
+                                        Đặt món cho bàn này
+                                    </a>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div id="tab-order" class="hidden">
+                @if (Model.Orders != null && Model.Orders.Any())
+                {
+                    <div class="flex flex-col gap-5">
+                        @foreach (var order in Model.Orders)
+                        {
+                            bool isPending = order.Status == OrderStatus.Pending;
+                            string statusColor = isPending ? "text-amber-600 bg-amber-50" : "text-emerald-600 bg-emerald-50";
+                            string statusText = isPending ? "Chờ thanh toán / Chờ bếp" : "Đã hoàn thành";
+                            bool isDineIn = order.TableId != null;
+                            string tableNameDisplay = isDineIn && order.Table != null ? $"Bàn {order.Table.TableNumber}" : "Mua mang về";
+
+                            string itemsHtml = "";
+                            foreach (var detail in order.OrderItems)
+                            {
+                                itemsHtml += $"<div class='flex justify-between mb-1'><span class='font-medium text-gray-800'>{detail.Quantity}x {detail.Product.ProductName}</span><span class='text-gray-600'>{(detail.UnitPrice * detail.Quantity).ToString("N0")} đ</span></div>";
+                            }
+
+                            <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
+                                <div class="flex justify-between items-center border-b border-gray-50 pb-3 mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <strong class="text-[15px] text-gray-900">#@order.OrderNumber</strong>
+                                        <span class="text-xs text-gray-400 hidden sm:inline">@order.OrderDate.ToString("HH:mm - dd/MM/yyyy")</span>
+                                        <span class="px-2 py-0.5 rounded text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-200">@tableNameDisplay</span>
+                                    </div>
+                                    <span class="px-3 py-1 text-xs font-semibold rounded-md @statusColor">@statusText</span>
+                                </div>
+
+                                <div class="space-y-2.5">
+                                    @Html.Raw(itemsHtml)
+                                </div>
+
+                                <div class="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                    <div>
+                                        <span class="text-sm text-gray-500 font-medium">Tổng tiền thanh toán:</span>
+                                        <span class="text-xl font-bold text-[#e85d2a] ml-2">@order.TotalAmount.ToString("N0") ₫</span>
+                                    </div>
+
+                                    @if (isPending)
+                                    {
+                                        <button onclick="openPaymentModal(@order.OrderId, '@order.OrderNumber', '@tableNameDisplay', '@order.TotalAmount.ToString("N0")', @((int)order.TotalAmount), '@Html.Raw(HttpUtility.JavaScriptStringEncode(itemsHtml))')"
+                                                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+                                            Thanh toán trực tuyến
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<div id="paymentModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-2xl w-full max-w-3xl shadow-2xl transform scale-95 transition-transform duration-300 flex flex-col md:flex-row overflow-hidden" id="paymentModalContent">
+
+        <div class="w-full md:w-1/2 p-6 bg-gray-50 border-r border-gray-200">
+            <h2 class="text-xl font-bold text-gray-900 mb-1">Thanh toán đơn hàng</h2>
+            <p class="text-sm text-gray-500 mb-4 border-b pb-4">Mã đơn: <strong id="payOrderNo" class="text-gray-800"></strong></p>
+
+            <div class="mb-4">
+                <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Vị trí phục vụ</span>
+                <p id="payTableNo" class="font-medium text-indigo-600 mt-1"></p>
+            </div>
+
+            <div class="mb-4">
+                <span class="text-xs text-gray-500 uppercase tracking-wider font-semibold">Món ăn đã chọn</span>
+                <div id="payItemsList" class="mt-2 space-y-2 max-h-[150px] overflow-y-auto no-scrollbar text-sm"></div>
+            </div>
+
+            <div class="mt-auto pt-4 border-t border-gray-200">
+                <span class="text-sm text-gray-500">Tổng thanh toán</span>
+                <p id="payTotal" class="text-2xl font-bold text-[#e85d2a]"></p>
+            </div>
+        </div>
+
+        <div class="w-full md:w-1/2 p-6 flex flex-col items-center justify-center bg-white text-center">
+            <h3 class="font-bold text-gray-800 mb-2">Quét mã để thanh toán</h3>
+            <p class="text-xs text-gray-500 mb-4">Sử dụng App ngân hàng hoặc Momo để quét mã.</p>
+
+            <div class="bg-white p-2 border-2 border-dashed border-emerald-400 rounded-xl mb-4 relative min-w-[200px] min-h-[200px] flex items-center justify-center">
+                <div id="qrLoading" class="absolute text-center text-emerald-600 animate-pulse font-medium text-sm">
+                    Đang tải ảnh QR...
+                </div>
+                <img id="qrImage" src="" alt="Mã QR" class="w-48 h-48 object-contain hidden"
+                     onload="document.getElementById('qrLoading').style.display='none'; this.classList.remove('hidden');"
+                     onerror="document.getElementById('qrLoading').innerHTML='<span class=\'text-red-500 font-bold\'>Lỗi: Không tìm thấy ảnh.</span><br/><span class=\'text-xs text-gray-500\'>Hãy chắc chắn bạn đã để ảnh tại:<br/>/Content/Images/my-qr.jpg</span>';" />
+            </div>
+
+            <div class="flex gap-3 w-full mt-2">
+                <button onclick="closePaymentModal()" class="flex-1 py-2.5 rounded-lg border border-gray-300 text-gray-600 font-semibold hover:bg-gray-50 text-sm">Để sau</button>
+                <button id="btnConfirmPaid" class="flex-1 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Tôi đã chuyển khoản</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId, title, desc) {
+        document.getElementById('page-title').innerText = title;
+        document.getElementById('page-desc').innerText = desc;
+
+        document.getElementById('tab-reservation').classList.add('hidden');
+        document.getElementById('tab-reservation').classList.remove('block');
+        document.getElementById('tab-order').classList.add('hidden');
+        document.getElementById('tab-order').classList.remove('block');
+
+        const baseClass = "pb-3 border-b-2 font-medium text-[15px] transition-colors";
+        document.getElementById('btn-reservation').className = baseClass + " border-transparent text-gray-500";
+        document.getElementById('btn-order').className = baseClass + " border-transparent text-gray-500";
+
+        document.getElementById(tabId).classList.remove('hidden');
+        document.getElementById(tabId).classList.add('block');
+        document.getElementById('btn-' + tabId.replace('tab-', '')).className = baseClass + " font-semibold border-[#e85d2a] text-[#e85d2a]";
+    }
+
+    function remindAdmin(id) {
+        $.ajax({
+            url: '@Url.Action("RequestSupport", "Home")', type: 'POST', data: { id: id },
+            success: function(res) { alert(res.message); }
+        });
+    }
+
+    function confirmCancel(id) {
+        if(confirm("Bạn có chắc chắn muốn hủy đặt bàn này không?")) {
+            $.ajax({
+                url: '@Url.Action("CancelReservation", "Home")', type: 'POST', data: { id: id },
+                success: function(res) { if(res.success) location.reload(); else alert(res.message); }
+            });
+        }
+    }
+
+    // HÀM MỞ POPUP THANH TOÁN (SINH QR TỰ ĐỘNG)
+    function openPaymentModal(orderId, orderNo, tableNo, totalAmountStr, rawAmount, itemsHtmlStr) {
+        const modal = document.getElementById('paymentModal');
+        const modalContent = document.getElementById('paymentModalContent');
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+
+        setTimeout(() => {
+            modal.classList.remove('opacity-0'); modal.classList.add('opacity-100');
+            modalContent.classList.remove('scale-95'); modalContent.classList.add('scale-100');
+        }, 10);
+
+        // 1. Gắn thẳng dữ liệu chữ ngay lập tức
+        document.getElementById('payOrderNo').innerText = "#" + orderNo;
+        document.getElementById('payTableNo').innerText = tableNo;
+        document.getElementById('payTotal').innerText = totalAmountStr + " ₫";
+        document.getElementById('payItemsList').innerHTML = itemsHtmlStr;
+
+        // 2. SINH MÃ QR ĐỘNG (Dùng thông tin từ ảnh của bạn)
+        const qrImg = document.getElementById('qrImage');
+        qrImg.classList.add('hidden');
+        document.getElementById('qrLoading').style.display = 'block';
+        document.getElementById('qrLoading').innerHTML = 'Đang tạo mã QR...';
+
+        const bankId = "MB"; 
+        const accNo = "623072003"; 
+        const accountName = "NGUYEN VAN TU"; 
+
+        const addInfoEncoded = encodeURIComponent("Thanh toan don " + orderNo);
+        const accountNameEncoded = encodeURIComponent(accountName);
+
+        const qrUrl = `https://img.vietqr.io/image/${bankId}-${accNo}-compact2.png?amount=${rawAmount}&addInfo=${addInfoEncoded}&accountName=${accountNameEncoded}`;
+
+        qrImg.src = qrUrl;
+
+        qrImg.onload = function () {
+            document.getElementById('qrLoading').style.display = 'none';
+            this.classList.remove('hidden');
+        };
+
+        qrImg.onerror = function () {
+            document.getElementById('qrLoading').innerHTML = '<span class="text-red-500 font-bold">Lỗi tạo mã từ máy chủ VietQR.</span>';
+        };
+
+        document.getElementById('btnConfirmPaid').setAttribute('onclick', `confirmPayment(${orderId})`);
+    }
+
+    function closePaymentModal() {
+        const modal = document.getElementById('paymentModal');
+        const modalContent = document.getElementById('paymentModalContent');
+        modal.classList.remove('opacity-100'); modal.classList.add('opacity-0');
+        modalContent.classList.remove('scale-100'); modalContent.classList.add('scale-95');
+        setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 300);
+    }
+
+    function confirmPayment(orderId) {
+        const btn = document.getElementById('btnConfirmPaid');
+        btn.innerHTML = 'Đang xử lý...';
+        btn.disabled = true;
+
+        $.ajax({
+            url: '@Url.Action("PayOrderOnline", "Home")', type: 'POST', data: { orderId: orderId },
+            success: function(res) {
+                if(res.success) { alert(res.message); location.reload(); }
+                else { alert(res.message); btn.innerHTML = "Tôi đã chuyển khoản"; btn.disabled = false; }
+            }
+        });
+    }
+</script>

@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Quản trị viên</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased bg-[#f9fafb]">
+    <div class="flex h-screen overflow-hidden">
+
+        <div class="flex-shrink-0">
+            <aside class="w-[260px] h-screen bg-[#ffffff] border-r border-[#e5e7eb] flex flex-col flex-shrink-0">
+                <div class="p-6 border-b border-[#e5e7eb] flex-shrink-0">
+                    <h1 class="text-[20px] font-semibold text-[#e85d2a]">Quản trị viên</h1>
+                    <p class="text-[14px] text-[#64748b] mt-1">Hệ thống quản lý nhà hàng</p>
+                </div>
+
+                <nav class="flex-1 overflow-y-auto py-4 px-3">
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="@Url.Action("Dashboard", "Admin")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Dashboard" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Dashboard" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
+                                </span>
+                                <span class="flex-1 text-left">Bảng điều khiển</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Products")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Products" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Products" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><path d="m7.5 4.27 9 5.15"></path></svg>
+                                </span>
+                                <span class="flex-1 text-left">QL sản phẩm & danh mục</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Tables")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Tables" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Tables" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path><path d="M9 3v18"></path><path d="M15 3v18"></path></svg>
+                                </span>
+                                <span class="flex-1 text-left">Quản lý bàn</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Reservations")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Reservations" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Reservations" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                                </span>
+                                <span class="flex-1 text-left">Quản lý đặt bàn</span>
+                                <span id="support-badge" class="hidden bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full animate-pulse">0</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Orders")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Orders" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Orders" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg>
+                                </span>
+                                <span class="flex-1 text-left">Quản lý đơn hàng</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("Index", "Billings")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Billings" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
+                                <span class="@(ViewBag.ActiveMenu == "Billings" ? "text-[#e85d2a]" : "text-[#64748b]")">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2"></rect><line x1="2" x2="22" y1="10" y2="10"></line></svg>
+                                </span>
+                                <span class="flex-1 text-left">Quản lý thanh toán</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="p-4 border-t border-[#e5e7eb] flex-shrink-0">
+                    <form action="@Url.Action("Logout", "Account")" method="post">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] bg-[#ffffff] text-[#e85d2a] border-2 border-[#e85d2a] text-[15px] font-semibold hover:bg-[#fef2ee] transition-all duration-200">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>
+                            <span class="flex-1 text-left">Đăng xuất</span>
+                        </button>
+                    </form>
+                </div>
+            </aside>
+        </div>
+
+        <div class="flex-1 overflow-y-auto">
+            <main class="min-h-screen bg-[#f9fafb]">
+                @RenderBody()
+            </main>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        toastr.options = { "positionClass": "toast-bottom-right", "timeOut": "6000" };
+
+        function refreshAdminData() {
+            $.ajax({
+                url: '@Url.Action("GetRealtimeData", "Admin")', 
+                type: 'GET',
+                success: function(res) {
+                    var badge = document.getElementById('support-badge');
+                    if (badge) {
+                        if(res.supportCount > 0) {
+                            badge.innerText = res.supportCount;
+                            badge.classList.remove('hidden');
+                        } else {
+                            badge.classList.add('hidden');
+                        }
+                    }
+                }
+            });
+        }
+
+        $(document).ready(function() {
+            refreshAdminData();
+
+            var hub = $.connection.restaurantHub;
+
+            hub.client.updateAdminData = function () {
+                refreshAdminData();
+
+                toastr.info('Vừa có cập nhật mới từ Khách hàng!');
+
+                if(window.location.href.indexOf("Reservations") > -1) {
+                    setTimeout(function() { window.location.reload(); }, 1500);
+                }
+            };
+
+            $.connection.hub.start().done(function () {
+                console.log("Admin: Kết nối Real-time thành công.");
+            });
+        });
+    </script>
+</body>
+</html>

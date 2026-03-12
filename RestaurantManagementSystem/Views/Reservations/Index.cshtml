@@ -1,0 +1,387 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.ReservationManagementViewModel
+@using RestaurantManagementSystem.Models
+@{
+    ViewBag.Title = "Quản lý Đặt bàn";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.ActiveMenu = "Reservations";
+}
+
+<div class="w-full bg-[#f9fafb] min-h-screen pb-10">
+    <div class="container mx-auto px-4 py-8 max-w-[1400px]">
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Tổng quan đặt bàn</h1>
+                <p class="text-base text-gray-500 mt-1">Theo dõi các chỉ số hoạt động chính của nhà hàng.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-gray-500 bg-white border border-gray-200 shadow-sm px-3 py-1.5 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                <span>Cập nhật lúc: @DateTime.Now.ToString("HH:mm")</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 border-l-4 border-l-orange-400 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="font-medium text-gray-500">Chờ xử lý</div>
+                    <div class="h-8 w-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 15 15"></polyline></svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-gray-900">@Model.PendingReservations</div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 border-l-4 border-l-blue-500 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="font-medium text-gray-500">Đã xác nhận</div>
+                    <div class="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-gray-900">@Model.ConfirmedReservations</div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 border-l-4 border-l-emerald-500 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="font-medium text-gray-500">Đã hoàn thành</div>
+                    <div class="h-8 w-8 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-gray-900">@Model.CompletedReservations</div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 border-l-4 border-l-red-500 hover:shadow-md transition-shadow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="font-medium text-gray-500">Đã hủy</div>
+                    <div class="h-8 w-8 rounded-lg bg-red-50 flex items-center justify-center text-red-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    </div>
+                </div>
+                <div class="text-3xl font-bold text-gray-900">@Model.CancelledReservations</div>
+            </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <h2 class="text-2xl font-bold text-gray-900">Danh sách Đặt Bàn</h2>
+            <button onclick="openReservationModal()" class="bg-[#e85d2a] hover:bg-[#c74d1f] text-white px-4 py-2 rounded-md text-sm font-medium transition flex items-center shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                Thêm đặt bàn mới
+            </button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 mb-10 overflow-hidden">
+            <div class="p-4 border-b border-gray-200 flex flex-col sm:flex-row gap-4 justify-between items-center bg-gray-50/50">
+                <div class="flex flex-1 w-full gap-4 flex-col sm:flex-row">
+                    <div class="relative flex-1 max-w-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="searchInput" onkeyup="filterReservations()" placeholder="Tìm theo tên Khách..." class="w-full pl-9 px-3 h-10 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50" />
+                    </div>
+
+                    <select id="statusFilter" onchange="filterReservations()" class="w-full sm:w-[180px] h-10 rounded-md border border-gray-300 bg-white text-sm px-3 focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="0">Chờ xác nhận</option>
+                        <option value="1">Đã xác nhận</option>
+                        <option value="3">Hoàn thành</option>
+                        <option value="2">Đã hủy</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto min-h-[300px]">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50/80 border-b border-gray-200 text-gray-600">
+                        <tr>
+                            <th class="h-10 px-6 py-3 font-semibold">Mã Đơn</th>
+                            <th class="h-10 px-4 py-3 font-semibold">Khách Hàng</th>
+                            <th class="h-10 px-4 py-3 font-semibold">Bàn / Khu vực</th>
+                            <th class="h-10 px-4 py-3 font-semibold">Ngày - Giờ</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-center">Khách</th>
+                            <th class="h-10 px-4 py-3 font-semibold">Trạng thái</th>
+                            <th class="h-10 px-6 py-3 font-semibold text-right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Reservations != null && Model.Reservations.Any())
+                        {
+                            foreach (var r in Model.Reservations)
+                            {
+                                string custName = r.User != null ? (r.User.FullName ?? r.User.Email) : "Khách vô danh";
+                                string custPhone = r.User != null ? r.User.PhoneNumber : "N/A";
+                                string tableName = r.Table != null ? r.Table.TableNumber : "Chưa xếp";
+                                string tableLoc = r.Table != null ? r.Table.Location : "";
+
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors reservation-row"
+                                    data-search="@custName @custPhone"
+                                    data-status="@((int)r.Status)">
+
+                                    <td class="px-6 py-4 font-medium text-gray-900">#@r.ReservationId</td>
+
+                                    <td class="px-4 py-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-sm font-semibold text-gray-900">@custName</span>
+                                            <span class="text-xs text-gray-500 mt-0.5">📞 @custPhone</span>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-sm font-medium text-gray-700">@tableName</span>
+                                            <span class="text-xs text-gray-400">@tableLoc</span>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        <div class="flex flex-col">
+                                            <span class="text-sm font-medium text-[#e85d2a]">@r.ReservationTime.ToString(@"hh\:mm")</span>
+                                            <span class="text-xs text-gray-500">@r.ReservationDate.ToString("dd/MM/yyyy")</span>
+                                        </div>
+                                    </td>
+
+                                    <td class="px-4 py-4 text-center">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800">
+                                            @r.NumberOfGuests khách
+                                        </span>
+                                    </td>
+
+                                    <td class="px-4 py-4">
+                                        @if (r.Status == ReservationStatus.Pending)
+                                        {
+                                            <span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">⏳ Chờ xác nhận</span>
+                                        }
+                                        else if (r.Status == ReservationStatus.Confirmed)
+                                        {
+                                            <span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200">✅ Đã xác nhận</span>
+                                        }
+                                        else if (r.Status == ReservationStatus.Completed)
+                                        {
+                                            <span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-200">🍽 Hoàn thành</span>
+                                        }
+                                        else if (r.Status == ReservationStatus.Cancelled)
+                                        {
+                                            <span class="inline-flex px-2.5 py-0.5 rounded-md text-xs font-medium bg-red-100 text-red-800 border border-red-200">❌ Đã hủy</span>
+                                        }
+                                    </td>
+
+                                    <td class="px-6 py-4 text-right">
+                                        <div class="relative inline-block text-left dropdown-container">
+                                            <button onclick="toggleDropdown(event, this)" class="text-gray-400 hover:text-[#e85d2a] p-1 rounded-md hover:bg-gray-200">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                            </button>
+                                            <div class="dropdown-menu hidden absolute right-6 top-8 z-50 w-32 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none">
+                                                <div class="py-1 text-left">
+                                                    <button type="button"
+                                                            data-id="@r.ReservationId"
+                                                            data-userid="@r.UserId"
+                                                            data-table="@r.TableId"
+                                                            data-date="@r.ReservationDate.ToString("yyyy-MM-dd")"
+                                                            data-time="@r.ReservationTime.ToString(@"hh\:mm")"
+                                                            data-guests="@r.NumberOfGuests"
+                                                            data-status="@((int)r.Status)"
+                                                            data-notes="@r.SpecialRequests"
+                                                            onclick="openReservationModal(this)"
+                                                            class="w-full text-left text-gray-700 block px-4 py-2 text-sm hover:bg-orange-50 hover:text-[#e85d2a]">
+                                                        Chỉnh sửa
+                                                    </button>
+                                                    <button type="button" onclick="deleteReservation(@r.ReservationId)" class="w-full text-left text-red-600 block px-4 py-2 text-sm hover:bg-red-50">Xóa</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <div id="noResultRow" class="hidden p-8 text-center text-gray-500 text-sm">Không tìm thấy đơn đặt bàn nào.</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="reservationModal" class="hidden fixed inset-0 z-[9999] overflow-y-auto bg-gray-900 bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 overflow-hidden transform transition-all">
+        <form id="reservationForm" onsubmit="saveReservation(event)">
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="modalResId" name="ReservationId" value="0" />
+
+            <div class="px-6 py-5 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-900" id="modal-title">Đơn đặt bàn mới</h3>
+            </div>
+
+            <div class="px-6 py-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Khách hàng <span class="text-red-500">*</span></label>
+                    <select id="modalUserId" name="UserId" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                        <option value="">-- Chọn khách hàng --</option>
+                        @if (Model.Users != null)
+                        {
+                            foreach (var u in Model.Users)
+                            {
+                                <option value="@u.UserId">@(u.FullName ?? u.Email)</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Chọn bàn <span class="text-red-500">*</span></label>
+                    <select id="modalTableId" name="TableId" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                        <option value="">-- Chọn bàn --</option>
+                        @if (Model.Tables != null)
+                        {
+                            foreach (var tbl in Model.Tables)
+                            {
+                                <option value="@tbl.TableId">@tbl.TableNumber (@tbl.Capacity khách) - @tbl.Location</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ngày đến <span class="text-red-500">*</span></label>
+                    <input type="date" id="modalResDate" name="ReservationDate" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Giờ đến <span class="text-red-500">*</span></label>
+                    <input type="time" id="modalResTime" name="ReservationTime" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Số lượng khách <span class="text-red-500">*</span></label>
+                    <input type="number" id="modalGuests" name="NumberOfGuests" min="1" value="2" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+                    <select id="modalStatus" name="Status" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]">
+                        <option value="0">Chờ xác nhận</option>
+                        <option value="1">Đã xác nhận</option>
+                        <option value="3">Hoàn thành (Đã đến)</option>
+                        <option value="2">Đã hủy</option>
+                    </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Yêu cầu đặc biệt</label>
+                    <textarea id="modalNotes" name="SpecialRequests" rows="2" placeholder="Ví dụ: Cần ghế trẻ em, dị ứng hải sản..." class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#e85d2a]/50 focus:border-[#e85d2a]"></textarea>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 px-6 py-4 flex justify-end gap-3 border-t border-gray-100">
+                <button type="button" onclick="closeReservationModal()" class="px-4 py-2 bg-white border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">Hủy</button>
+                <button type="submit" class="px-4 py-2 bg-[#e85d2a] rounded-md text-sm font-medium text-white hover:bg-[#c74d1f] shadow-sm transition-colors">Lưu lại</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function filterReservations() {
+        var searchText = document.getElementById('searchInput').value.toLowerCase();
+        var selectedStatus = document.getElementById('statusFilter').value;
+        var rows = document.querySelectorAll('.reservation-row');
+        var visibleCount = 0;
+
+        rows.forEach(row => {
+            var searchData = row.getAttribute('data-search').toLowerCase();
+            var status = row.getAttribute('data-status');
+
+            var matchSearch = searchData.includes(searchText);
+            var matchStatus = (selectedStatus === 'all') || (status === selectedStatus);
+
+            if (matchSearch && matchStatus) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        document.getElementById('noResultRow').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function toggleDropdown(event, btn) {
+        event.stopPropagation();
+        let currentMenu = btn.nextElementSibling;
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu !== currentMenu) menu.classList.add('hidden');
+        });
+        currentMenu.classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown-container')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+        }
+    });
+
+    const reservationModal = document.getElementById('reservationModal');
+
+    function openReservationModal(btn = null) {
+        if (btn) {
+            document.getElementById('modalResId').value = btn.getAttribute('data-id');
+            document.getElementById('modalUserId').value = btn.getAttribute('data-userid');
+            document.getElementById('modalTableId').value = btn.getAttribute('data-table');
+            document.getElementById('modalResDate').value = btn.getAttribute('data-date');
+            document.getElementById('modalResTime').value = btn.getAttribute('data-time');
+            document.getElementById('modalGuests').value = btn.getAttribute('data-guests');
+            document.getElementById('modalStatus').value = btn.getAttribute('data-status');
+            document.getElementById('modalNotes').value = btn.getAttribute('data-notes');
+            document.getElementById('modal-title').innerText = 'Cập nhật đặt bàn';
+        } else {
+            document.getElementById('reservationForm').reset();
+            document.getElementById('modalResId').value = 0;
+            document.getElementById('modal-title').innerText = 'Thêm Đặt bàn mới';
+
+            let today = new Date();
+            let year = today.getFullYear();
+            let month = (today.getMonth() + 1).toString().padStart(2, '0');
+            let day = today.getDate().toString().padStart(2, '0');
+            document.getElementById('modalResDate').value = `${year}-${month}-${day}`;
+            document.getElementById('modalResTime').value = "19:00";
+        }
+        reservationModal.classList.remove('hidden');
+    }
+
+    function closeReservationModal() {
+        reservationModal.classList.add('hidden');
+    }
+
+    function saveReservation(event) {
+        event.preventDefault();
+        const formData = new FormData(document.getElementById('reservationForm'));
+
+        fetch('@Url.Action("SaveReservation", "Reservations")', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.success) window.location.reload();
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Lỗi hệ thống khi lưu đặt bàn! Vui lòng kiểm tra Server.");
+            });
+    }
+
+    function deleteReservation(id) {
+        if (!confirm('Bạn có chắc chắn muốn xóa đơn đặt bàn này?')) return;
+
+        var formData = new FormData();
+        formData.append('id', id);
+        formData.append('__RequestVerificationToken', document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+        fetch('@Url.Action("DeleteReservation", "Reservations")', { method: 'POST', body: formData })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) window.location.reload();
+                else alert(data.message);
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Đã xảy ra lỗi khi xóa!");
+            });
+    }
+</script>

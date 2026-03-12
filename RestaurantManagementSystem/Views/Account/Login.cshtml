@@ -1,0 +1,112 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.LoginViewModel
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Restaurant OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen w-full bg-[#f9fafb]">
+
+    <button onclick="window.history.back()" class="fixed top-4 left-4 z-[50] p-2 rounded-full bg-white/60 backdrop-blur-sm shadow-sm hover:bg-white/80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-gray-800 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+        </svg>
+    </button>
+
+    <section class="relative w-full min-h-screen flex items-center justify-center overflow-hidden bg-[#f9fafb]">
+        <div class="absolute inset-0 z-0">
+            <div class="relative w-full h-full">
+                <div class="absolute inset-0 bg-black/40 z-10 backdrop-blur-[2px]"></div>
+                <img alt="Background" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2070&auto=format&fit=crop" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+        </div>
+
+        <div class="container relative z-20 mx-auto px-4 py-10 flex justify-center items-center">
+            <div class="w-full max-w-[440px]">
+                <div class="flex flex-col gap-6 shadow-lg bg-white/95 backdrop-blur-sm border border-white/20 overflow-hidden rounded-2xl">
+
+                    <div class="pt-10 pb-6 px-8 text-center border-b border-gray-100">
+                        <div class="mb-4 flex justify-center">
+                            <div class="h-12 w-12 bg-[#e85d2a]/10 rounded-full flex items-center justify-center text-[#e85d2a]">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="12" cy="7" r="4"></circle>
+                                </svg>
+                            </div>
+                        </div>
+                        <h1 class="text-2xl font-bold text-[#0f172a] mb-2">Chào mừng trở lại</h1>
+                        <p class="text-sm text-[#64748b]">Nhập thông tin đăng nhập để tiếp tục</p>
+                    </div>
+
+                    <div class="p-8 pt-6">
+                        <form method="post" action="@Url.Action("Login", "Account")" class="space-y-5">
+                            @Html.AntiForgeryToken()
+
+                            @if (ViewBag.Error != null)
+                            {
+                                <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm">
+                                    @ViewBag.Error
+                                </div>
+                            }
+
+                            <div class="grid gap-2">
+                                <label class="text-sm font-medium text-[#0f172a]">Email (Tên đăng nhập)</label>
+                                <div class="relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]">
+                                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                    <input type="email" name="Email" required placeholder="user@gmail.com" class="flex w-full pl-10 h-11 bg-white border border-gray-200 focus:outline-none focus:ring-[2px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl text-base shadow-sm transition-all" value="@(Model != null ? Model.Email : "")" />
+                                </div>
+                            </div>
+
+                            <div class="grid gap-2">
+                                <label class="text-sm font-medium text-[#0f172a]">Mật khẩu</label>
+                                <div class="relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94a3b8]">
+                                        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                    </svg>
+                                    <input type="password" name="Password" required placeholder="Nhập mật khẩu" class="flex w-full pl-10 h-11 bg-white border border-gray-200 focus:outline-none focus:ring-[2px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl text-base shadow-sm transition-all" />
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="w-full h-12 bg-[#e85d2a] hover:bg-[#c74d1f] text-white font-semibold rounded-xl transition-all duration-200 shadow-md flex items-center justify-center gap-2 group">
+                                    Đăng nhập
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 group-hover:translate-x-1 transition-transform">
+                                        <path d="M5 12h14"></path>
+                                        <path d="m12 5 7 7-7 7"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col items-center gap-3">
+                            <p class="text-sm text-[#64748b]">Bạn chưa có tài khoản thành viên?</p>
+                            <a href="@Url.Action("Register", "Account")" class="text-sm font-semibold text-[#e85d2a] hover:text-[#c74d1f] transition-colors duration-200 py-1">
+                                Đăng ký tài khoản mới
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

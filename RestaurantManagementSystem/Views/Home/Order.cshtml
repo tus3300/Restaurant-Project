@@ -1,0 +1,317 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.HomeViewModel
+@{
+    ViewBag.Title = "Đặt món";
+    Layout = "~/Views/Shared/_FrontendLayout.cshtml";
+}
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<section class="w-full relative min-h-[400px] flex items-center bg-neutral-900 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+        <img alt="Restaurant Cover" class="w-full h-full object-cover opacity-40" src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1920&auto=format&fit=crop" />
+        <div class="absolute inset-0 bg-gradient-to-r from-neutral-950/90 via-neutral-900/70 to-neutral-900/30"></div>
+    </div>
+    <div class="container mx-auto px-8 py-10 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7 space-y-6 text-white">
+                <div class="flex items-center gap-4 mb-2">
+                    <span class="px-3 py-1 rounded-full bg-[#e85d2a]/20 border border-[#e85d2a] text-[#e85d2a] text-xs font-semibold uppercase tracking-wider backdrop-blur-sm">Chào mừng quý khách</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold text-white leading-tight">Nhà Hàng T&T</h1>
+                <p class="text-lg text-neutral-300 font-normal max-w-2xl border-l-4 border-[#e85d2a] pl-4">Trải nghiệm ẩm thực tuyệt vời với hương vị độc đáo và không gian sang trọng.</p>
+            </div>
+
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="w-full max-w-sm bg-white shadow-2xl rounded-xl overflow-hidden border-t-4 border-[#e85d2a] p-6 text-center">
+
+                    @if (Session["CurrentTableNumber"] != null)
+                    {
+                        <div class="bg-amber-50 border border-amber-200 text-amber-800 px-4 py-3 rounded-lg mb-4 text-sm text-left flex flex-col gap-2">
+                            <div>Đang gọi món cho: <strong class="text-lg text-[#e85d2a]">@Session["CurrentTableNumber"]</strong></div>
+                            <div class="text-xs text-gray-500">Giờ phục vụ: @Convert.ToDateTime(Session["CurrentReservationTime"]).ToString("HH:mm - dd/MM/yyyy")</div>
+                            <a href="@Url.Action("ClearTableSession", "Home")" class="text-red-500 hover:text-red-700 underline text-xs w-fit mt-1">Hủy liên kết bàn (Mua mang về)</a>
+                        </div>
+                    }
+
+                    <div id="cart-wrapper">
+                        @{
+                            var cart = Session["Cart"] as List<RestaurantManagementSystem.Models.ViewModels.CartItem>;
+                            if (cart != null && cart.Any())
+                            {
+                                <h4 class="text-xl font-bold text-gray-800 mb-4 text-left border-b pb-2">Giỏ hàng (@cart.Sum(c => c.Quantity))</h4>
+                                <div class="max-h-[250px] overflow-y-auto mb-4 text-left pr-2 no-scrollbar space-y-3">
+                                    @foreach (var item in cart)
+                                    {
+                                        <div class="flex justify-between items-center bg-gray-50 p-2 rounded-lg border border-gray-100">
+                                            <div class="flex-1 min-w-0 pr-2">
+                                                <p class="text-sm font-semibold text-gray-800 truncate">@item.Product.ProductName</p>
+                                                <p class="text-xs text-[#e85d2a] font-medium">@item.TotalPrice.ToString("N0") ₫</p>
+                                            </div>
+                                            <div class="flex items-center gap-2 bg-white rounded-md border border-gray-200 px-1 shrink-0">
+                                                <button onclick="updateCart(@item.Product.ProductId, -1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-red-500 font-bold">-</button>
+                                                <span class="text-sm font-semibold w-4 text-center">@item.Quantity</span>
+                                                <button onclick="addToCart(@item.Product.ProductId)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-green-500 font-bold">+</button>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="flex justify-between items-center font-bold text-lg mb-4 pt-4 border-t border-gray-200">
+                                    <span>Tổng cộng:</span>
+                                    <span class="text-[#e85d2a]">@cart.Sum(c => c.TotalPrice).ToString("N0") ₫</span>
+                                </div>
+                                <button onclick="checkout()" class="w-full bg-[#e85d2a] text-white py-3 rounded-xl font-semibold hover:bg-[#c74d1f] transition-all shadow-md">
+                                    Gửi đơn bếp ngay
+                                </button>
+                            }
+                            else
+                            {
+                                <div class="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-neutral-400 mb-4">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                                </div>
+                                <h4 class="text-xl font-bold text-gray-800 mb-2">Giỏ hàng trống</h4>
+                                <p class="text-sm text-gray-500 mb-2">Hãy chọn những món ăn ngon bên dưới nhé.</p>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="w-full bg-[#f9fafb] min-h-[80vh]">
+    <div class="sticky top-[60px] z-20 w-full bg-white/95 backdrop-blur-md border-b border-gray-200 py-4 shadow-sm">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+                <div class="flex gap-2">
+                    <button class="filter-btn active whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-[#e85d2a] text-white shadow-md" data-category="all">
+                        Tất cả
+                    </button>
+                    @if (Model.Categories != null)
+                    {
+                        foreach (var cat in Model.Categories)
+                        {
+                            <button class="filter-btn whitespace-nowrap px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 bg-gray-50 text-slate-600 hover:bg-gray-100 border border-gray-200" data-category="cat-@cat.CategoryId">
+                                @cat.CategoryName
+                            </button>
+                        }
+                    }
+                </div>
+                <div class="hidden md:block relative min-w-[240px]">
+                    <input type="text" id="searchInput" onkeyup="searchMenu()" class="pl-10 h-11 w-full bg-gray-50 border border-gray-200 focus:border-[#e85d2a] rounded-xl text-sm outline-none transition-all" placeholder="Tìm kiếm món ăn...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8 md:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="menuGrid">
+            @if (Model.FeaturedProducts != null)
+            {
+                foreach (var p in Model.FeaturedProducts)
+                {
+                    string imgUrl = !string.IsNullOrEmpty(p.ImageUrl) ? p.ImageUrl : "https://via.placeholder.com/400x300";
+                    <div class="menu-item group flex flex-col h-full bg-white border border-gray-100 rounded-2xl overflow-hidden hover:shadow-[0px_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300" data-category="cat-@p.CategoryId">
+
+                        <div class="relative aspect-[4/3] w-full overflow-hidden bg-gray-100 cursor-pointer" onclick="openProductModal(@p.ProductId, '@p.ProductName', '@p.Price.ToString("N0")', '@p.Description', '@imgUrl')">
+                            <img src="@imgUrl" alt="@p.ProductName" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+
+                        <div class="flex flex-col flex-grow p-5">
+                            <h3 class="product-name text-lg font-bold text-slate-900 line-clamp-1 group-hover:text-[#e85d2a] mb-2 cursor-pointer" onclick="openProductModal(@p.ProductId, '@p.ProductName', '@p.Price.ToString("N0")', '@p.Description', '@imgUrl')">@p.ProductName</h3>
+                            <p class="text-sm text-slate-500 line-clamp-2 mb-4 flex-grow min-h-[2.5rem]">@p.Description</p>
+
+                            <div class="flex items-center justify-between mt-auto pt-4 border-t border-gray-50">
+                                <div class="flex flex-col">
+                                    <span class="text-lg font-bold text-[#e85d2a]">@p.Price.ToString("N0") ₫</span>
+                                </div>
+                                <button class="h-10 w-10 rounded-xl bg-[#e85d2a] hover:bg-[#c74d1f] text-white flex items-center justify-center transition-all shadow-sm active:scale-95" onclick="addToCart(@p.ProductId)">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+
+<div id="productModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4 opacity-0 transition-opacity duration-300">
+    <div class="bg-white rounded-2xl overflow-hidden w-full max-w-2xl shadow-2xl transform scale-95 transition-transform duration-300" id="productModalContent">
+        <div class="relative w-full h-64 sm:h-80 bg-gray-100">
+            <img id="modalImg" src="" class="w-full h-full object-cover" />
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-8 h-8 bg-white/80 hover:bg-white rounded-full flex items-center justify-center text-gray-800 shadow-sm transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="p-6">
+            <h2 id="modalName" class="text-2xl font-bold text-gray-900 mb-2">Tên món ăn</h2>
+            <div class="text-[#e85d2a] text-xl font-bold mb-4" id="modalPrice">0 ₫</div>
+            <p id="modalDesc" class="text-gray-600 text-base leading-relaxed mb-6">Mô tả chi tiết</p>
+
+            <div class="flex gap-4">
+                <button onclick="closeProductModal()" class="flex-1 py-3 px-4 rounded-xl border border-gray-300 text-gray-700 font-semibold hover:bg-gray-50 transition-colors">Đóng</button>
+                <button id="modalAddToCartBtn" class="flex-1 py-3 px-4 rounded-xl bg-[#e85d2a] text-white font-semibold hover:bg-[#c74d1f] shadow-lg shadow-[#e85d2a]/30 transition-all">Thêm vào giỏ hàng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-[#e85d2a]', 'text-white', 'shadow-md');
+                b.classList.add('bg-gray-50', 'text-slate-600', 'border-gray-200');
+            });
+            this.classList.remove('bg-gray-50', 'text-slate-600', 'border-gray-200');
+            this.classList.add('bg-[#e85d2a]', 'text-white', 'shadow-md');
+
+            const category = this.getAttribute('data-category');
+            document.querySelectorAll('.menu-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    function searchMenu() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        document.querySelectorAll('.menu-item').forEach(item => {
+            let name = item.querySelector('.product-name').innerText.toLowerCase();
+            item.style.display = name.includes(input) ? 'flex' : 'none';
+        });
+    }
+
+    function openProductModal(id, name, price, desc, img) {
+        document.getElementById('modalName').innerText = name;
+        document.getElementById('modalPrice').innerText = price + " ₫";
+        document.getElementById('modalDesc').innerText = desc || "Chưa có mô tả chi tiết cho món ăn này.";
+        document.getElementById('modalImg').src = img;
+
+        document.getElementById('modalAddToCartBtn').setAttribute('onclick', `addToCart(${id})`);
+
+        const modal = document.getElementById('productModal');
+        const modalContent = document.getElementById('productModalContent');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            modalContent.classList.remove('scale-95');
+            modalContent.classList.add('scale-100');
+        }, 10);
+    }
+
+    function closeProductModal() {
+        const modal = document.getElementById('productModal');
+        const modalContent = document.getElementById('productModalContent');
+        modal.classList.remove('opacity-100');
+        modal.classList.add('opacity-0');
+        modalContent.classList.remove('scale-100');
+        modalContent.classList.add('scale-95');
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }, 300);
+    }
+
+    function renderCart(data) {
+        const wrapper = document.getElementById('cart-wrapper');
+
+        if (!data.cartItems || data.cartItems.length === 0) {
+            wrapper.innerHTML = `
+                <div class="w-16 h-16 bg-neutral-100 rounded-full flex items-center justify-center mx-auto text-neutral-400 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                </div>
+                <h4 class="text-xl font-bold text-gray-800 mb-2">Giỏ hàng của bạn đang trống</h4>
+                <p class="text-sm text-gray-500 mb-6">Hãy chọn những món ăn ngon từ thực đơn bên dưới để bắt đầu đơn hàng.</p>
+            `;
+            return;
+        }
+
+        let itemsHtml = '';
+        data.cartItems.forEach(item => {
+            itemsHtml += `
+                <div class="flex justify-between items-center bg-gray-50 p-2 rounded-lg border border-gray-100">
+                    <div class="flex-1 min-w-0 pr-2">
+                        <p class="text-sm font-semibold text-gray-800 truncate">${item.ProductName}</p>
+                        <p class="text-xs text-[#e85d2a] font-medium">${item.TotalPrice} ₫</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white rounded-md border border-gray-200 px-1 shrink-0">
+                        <button onclick="updateCart(${item.ProductId}, -1)" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-red-500 font-bold">-</button>
+                        <span class="text-sm font-semibold w-4 text-center">${item.Quantity}</span>
+                        <button onclick="addToCart(${item.ProductId})" class="w-6 h-6 flex items-center justify-center text-gray-500 hover:text-green-500 font-bold">+</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        wrapper.innerHTML = `
+            <h4 class="text-xl font-bold text-gray-800 mb-4 text-left border-b pb-2">Giỏ hàng (${data.totalItems})</h4>
+            <div class="max-h-[250px] overflow-y-auto mb-4 text-left pr-2 no-scrollbar space-y-3">
+                ${itemsHtml}
+            </div>
+            <div class="flex justify-between items-center font-bold text-lg mb-4 pt-4 border-t border-gray-200">
+                <span>Tổng cộng:</span>
+                <span class="text-[#e85d2a]">${data.totalAmount} ₫</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-[#e85d2a] text-white py-3 rounded-xl font-semibold hover:bg-[#c74d1f] transition-all shadow-md">
+                Gửi đơn bếp ngay
+            </button>
+        `;
+    }
+
+    function addToCart(productId) {
+        $.ajax({
+            url: '@Url.Action("AddToCart", "Home")',
+            type: 'POST',
+            data: { productId: productId },
+            success: function(response) {
+                if(response.success) {
+                    renderCart(response); 
+                    closeProductModal();  
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function() { alert("Lỗi khi thêm món."); }
+        });
+    }
+
+    function updateCart(productId, quantityChange) {
+         $.ajax({
+            url: '@Url.Action("UpdateCart", "Home")',
+            type: 'POST',
+            data: { productId: productId, quantityChange: quantityChange },
+            success: function(response) {
+                if(response.success) {
+                    renderCart(response);
+                }
+            }
+        });
+    }
+
+    function checkout() {
+        if(confirm("Xác nhận gửi đơn này xuống bếp?")) {
+            $.ajax({
+                url: '@Url.Action("CheckoutOrder", "Home")',
+                type: 'POST',
+                success: function(res) {
+                    if(res.success) {
+                        window.location.href = res.redirectUrl;
+                    } else if(res.redirectUrl) {
+                        alert("Vui lòng đăng nhập để đặt món.");
+                        window.location.href = res.redirectUrl;
+                    } else {
+                        alert(res.message);
+                    }
+                }
+            });
+        }
+    }
+</script>

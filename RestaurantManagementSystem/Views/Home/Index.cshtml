@@ -1,0 +1,130 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.HomeViewModel
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_FrontendLayout.cshtml";
+}
+
+<section class="w-full relative bg-[#f9fafb] overflow-hidden min-h-[90vh] flex items-center">
+    <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-[#e85d2a]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#f59e0b]/10 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/4 pointer-events-none"></div>
+
+    <div class="container mx-auto px-8 py-10 relative z-10 max-w-[1400px]">
+        <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+            <div class="flex flex-col items-start space-y-8">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-[#e85d2a]/10 border border-[#e85d2a]/20">
+                    <span class="w-2 h-2 rounded-full bg-[#e85d2a] mr-2 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-[#e85d2a] tracking-wide uppercase">Nhà hàng hàng đầu Việt Nam</span>
+                </div>
+
+                <h1 class="text-5xl md:text-6xl font-bold text-[#0f172a] leading-tight max-w-xl">
+                    Hương vị tinh tế, <br />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#e85d2a] to-[#f59e0b]">Khơi dậy giác quan</span>
+                </h1>
+
+                <p class="text-lg text-[#64748b] leading-relaxed max-w-lg">
+                    Trải nghiệm ẩm thực đẳng cấp với thực đơn phong phú từ nguyên liệu tươi ngon nhất. Chúng tôi mang đến không gian ấm cúng và hương vị khó quên.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-4">
+                    <a href="@Url.Action("Booking", "Home")" class="inline-flex items-center justify-center bg-[#e85d2a] hover:bg-[#c74d1f] text-white h-[52px] px-8 rounded-[12px] font-semibold text-[16px] shadow-lg shadow-[#e85d2a]/20 transition-all hover:translate-y-[-2px]">
+                        Đặt bàn ngay
+                    </a>
+                    <a href="@Url.Action("Order", "Home")" class="inline-flex items-center justify-center bg-white border-2 border-[#e85d2a] text-[#e85d2a] hover:bg-[#fff7ed] h-[52px] px-8 rounded-[12px] font-semibold text-[16px] transition-all hover:translate-y-[-2px]">
+                        Đặt món trực tuyến
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-8 pt-4 border-t border-[#e5e7eb] w-full">
+                    <div>
+                        <p class="text-2xl text-[#0f172a] font-bold">15k+</p>
+                        <p class="text-sm text-[#64748b]">Khách hàng hài lòng</p>
+                    </div>
+                    <div class="w-[1px] h-8 bg-[#e5e7eb]"></div>
+                    <div>
+                        <p class="text-2xl text-[#0f172a] font-bold">4.9/5</p>
+                        <p class="text-sm text-[#64748b]">Đánh giá chất lượng</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative w-full h-full min-h-[400px] lg:min-h-[500px]">
+                <div class="relative w-full h-full rounded-[24px] overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1000&auto=format&fit=crop" alt="Hero" class="w-full h-full object-cover" />
+                    <div class="absolute bottom-8 left-8 z-20 bg-white/95 backdrop-blur-md p-4 rounded-[16px] shadow-lg border border-white/20">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-[#e85d2a]/10 flex items-center justify-center text-[#e85d2a] text-xl">🥗</div>
+                            <div>
+                                <p class="text-[#0f172a] font-semibold text-sm">Nguyên liệu tươi sạch</p>
+                                <p class="text-[#64748b] text-xs">Cam kết 100% tự nhiên</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="w-full bg-[#f9fafb] py-16 lg:py-24 relative border-t border-gray-200">
+    <div class="container mx-auto px-4 md:px-8 flex flex-col items-center max-w-[1400px]">
+
+        <div class="text-center max-w-2xl mb-12 space-y-4">
+            <span class="inline-flex items-center border border-[#e85d2a] text-[#e85d2a] bg-[#e85d2a]/5 px-4 py-1.5 rounded-full uppercase tracking-wider font-semibold text-xs">
+                Thực Đơn Đặc Sắc
+            </span>
+            <h2 class="text-4xl font-bold text-[#0f172a] tracking-tight">Khám Phá Hương Vị <span class="text-[#e85d2a]">Tuyệt Hảo</span></h2>
+            <p class="text-base text-[#64748b]">Trải nghiệm ẩm thực tinh tế với các món ăn được chế biến từ nguyên liệu tươi ngon nhất.</p>
+        </div>
+
+        <div class="w-full max-w-4xl mb-10 overflow-x-auto pb-4 no-scrollbar">
+            <div class="flex flex-nowrap md:justify-center items-center gap-3 min-w-max px-2">
+                <button class="px-6 py-3 rounded-xl text-sm font-semibold bg-[#e85d2a] text-white shadow-md">Tất cả</button>
+                @if (Model.Categories != null)
+                {
+                    foreach (var cat in Model.Categories)
+                    {
+                        <button class="px-6 py-3 rounded-xl text-sm font-semibold bg-white text-[#64748b] border border-[#e5e7eb] hover:bg-gray-50 hover:text-[#0f172a]">
+                            @cat.CategoryName
+                        </button>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+            @if (Model.FeaturedProducts != null)
+            {
+                foreach (var product in Model.FeaturedProducts)
+                {
+                    <div class="group flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100">
+                        <div class="relative w-full aspect-[4/3] overflow-hidden bg-gray-100">
+                            <img src="@(!string.IsNullOrEmpty(product.ImageUrl) ? product.ImageUrl : "https://via.placeholder.com/400x300?text=No+Image")"
+                                 alt="@product.ProductName"
+                                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        </div>
+                        <div class="flex-1 p-5 flex flex-col gap-2">
+                            <h3 class="text-lg font-bold text-[#0f172a] line-clamp-2 group-hover:text-[#e85d2a] transition-colors">@product.ProductName</h3>
+                            <p class="text-sm text-[#64748b] line-clamp-2 mb-2 flex-1">@product.Description</p>
+                            <div class="flex items-center justify-between mt-auto pt-3 border-t border-gray-100">
+                                <span class="text-xl font-bold text-[#e85d2a]">@product.Price.ToString("N0") ₫</span>
+                                <div class="w-8 h-8 rounded-full bg-[#f9fafb] flex items-center justify-center group-hover:bg-[#e85d2a] group-hover:text-white transition-colors duration-300">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+
+        <div class="mt-16 text-center">
+            <a href="@Url.Action("Order", "Home")" class="inline-flex items-center text-[#e85d2a] border-2 border-[#e85d2a] px-8 py-3 rounded-xl font-semibold text-base hover:bg-[#fef2ee] transition-all">
+                Xem Toàn Bộ Thực Đơn
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </div>
+</section>

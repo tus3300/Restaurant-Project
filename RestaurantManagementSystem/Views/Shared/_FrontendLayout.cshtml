@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Nhà hàng</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased bg-[#f9fafb]">
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#e5e7eb]">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="flex items-center justify-between h-[60px]">
+
+                <div class="flex items-center">
+                    <a class="flex items-center gap-2" href="@Url.Action("Index", "Home")">
+                        <div class="w-[40px] h-[40px] bg-[#e85d2a] rounded-[12px] flex items-center justify-center">
+                            <span class="text-[20px] font-bold text-white">R</span>
+                        </div>
+                        <span class="text-[18px] font-semibold text-[#0f172a] hidden sm:block">Nhà hàng T&T</span>
+                    </a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-8">
+                    <a class="text-[16px] font-medium transition-all duration-200 text-[#64748b] hover:text-[#e85d2a]" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                    <a class="text-[16px] font-medium transition-all duration-200 text-[#64748b] hover:text-[#e85d2a]" href="@Url.Action("Booking", "Home")">Đặt bàn</a>
+                    <a class="text-[16px] font-medium transition-all duration-200 text-[#64748b] hover:text-[#e85d2a]" href="@Url.Action("Order", "Home", new { clearTable = true })">Đặt món</a>
+                    <a class="text-[16px] font-medium transition-all duration-200 text-[#64748b] hover:text-[#e85d2a]" href="@Url.Action("History", "Home")">Lịch sử</a>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-4">
+                    @if (Request.IsAuthenticated)
+                    {
+                        string userEmail = User.Identity.Name;
+                        string fullName = "Khách hàng";
+                        using (var db = new RestaurantManagementSystem.Models.ApplicationDbContext())
+                        {
+                            var user = db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
+                            if (user != null) { fullName = user.FullName; }
+                        }
+
+                        <div class="flex items-center gap-4 bg-gray-50 px-4 py-2 rounded-xl border border-gray-200">
+                            <div class="w-8 h-8 bg-[#e85d2a] rounded-full flex items-center justify-center text-white font-bold">
+                                <span>@(string.IsNullOrEmpty(fullName) ? "U" : fullName.Substring(0, 1).ToUpper())</span>
+                            </div>
+                            <div class="flex flex-col">
+                                <span class="text-xs text-gray-500 leading-none">Xin chào,</span>
+                                <span class="text-sm font-bold text-[#0f172a] leading-none mt-1">@fullName</span>
+                            </div>
+
+                            <form action="@Url.Action("Logout", "Account")" method="post" class="m-0 p-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="ml-2 text-sm font-semibold text-red-500 hover:text-red-700 border-l border-gray-300 pl-3 transition-colors bg-transparent border-0 cursor-pointer">
+                                    Đăng xuất
+                                </button>
+                            </form>
+                        </div>
+                    }
+                    else
+                    {
+                        <a href="@Url.Action("Login", "Account")" class="inline-flex items-center justify-center gap-2 whitespace-nowrap h-10 bg-[#e85d2a] text-white text-[15px] font-semibold px-6 rounded-xl hover:bg-[#c74d1f] transition-all duration-200 shadow-md hover:shadow-lg">
+                            Đăng nhập
+                        </a>
+                    }
+                </div>
+
+                <div class="lg:hidden">
+                    <button class="h-9 w-9 text-[#0f172a] hover:bg-[#fef2ee] hover:text-[#e85d2a] rounded-md flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="h-[60px] flex-shrink-0"></div>
+
+    <main class="min-h-screen w-full bg-[#f9fafb]">
+        @RenderBody()
+    </main>
+
+    <footer class="w-full bg-[#0f172a] text-[#f9fafb] flex-shrink-0 mt-10">
+        <div class="container mx-auto px-8 py-8 max-w-[1400px]">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex flex-col gap-4">
+                    <h3 class="text-[18px] font-semibold text-[#ffffff]">Liên kết nhanh</h3>
+                    <nav class="flex flex-col gap-2">
+                        <a class="text-[14px] text-[#e5e7eb] hover:text-[#e85d2a] transition-colors" href="@Url.Action("Index", "Home")">Trang chủ</a>
+                        <a class="text-[14px] text-[#e5e7eb] hover:text-[#e85d2a] transition-colors" href="@Url.Action("Booking", "Home")">Đặt bàn ngay</a>
+                        <a class="text-[14px] text-[#e5e7eb] hover:text-[#e85d2a] transition-colors" href="@Url.Action("Order", "Home")">Thực đơn</a>
+                    </nav>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h3 class="text-[18px] font-semibold text-[#ffffff]">Liên hệ</h3>
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-3"><span class="text-[14px] text-[#e5e7eb]">📞 +84 123 456 789</span></div>
+                        <div class="flex items-center gap-3"><span class="text-[14px] text-[#e5e7eb]">✉ info@restaurant.vn</span></div>
+                        <div class="flex items-center gap-3"><span class="text-[14px] text-[#e5e7eb]">📍 Hà Nội, Việt Nam</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-[#334155]">
+                <p class="text-[14px] text-[#94a3b8] text-center">© @DateTime.Now.Year Hệ thống quản lý nhà hàng. Bảo lưu mọi quyền.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+    <script src="~/signalr/hubs"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+    <script>
+        toastr.options = { "positionClass": "toast-top-center", "timeOut": "5000" };
+
+        $(function () {
+            var hub = $.connection.restaurantHub;
+
+            hub.client.updateCustomerData = function () {
+                toastr.success('Trạng thái đơn hàng của bạn vừa được cập nhật!');
+
+                if (window.location.href.indexOf("History") > -1) {
+                    setTimeout(function () { window.location.reload(); }, 1500);
+                }
+            };
+
+            $.connection.hub.start().done(function () {
+                console.log("Customer: Kết nối Real-time thành công.");
+            });
+        });
+    </script>
+</body>
+</html>

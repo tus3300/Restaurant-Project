@@ -1,0 +1,113 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.RegisterViewModel
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Restaurant OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="antialiased bg-[#f9fafb]">
+
+    <button onclick="window.history.back()" class="fixed top-4 left-4 z-[50] p-2 rounded-full bg-white/60 backdrop-blur-sm shadow-sm hover:bg-white/80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-gray-800 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
+            <path d="m12 19-7-7 7-7"></path>
+            <path d="M19 12H5"></path>
+        </svg>
+    </button>
+
+    <section class="w-full min-h-screen flex items-center justify-center py-10">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="max-w-xl mx-auto">
+                <div class="flex flex-col gap-6 shadow-lg rounded-2xl overflow-hidden bg-white border border-gray-100">
+
+                    <div class="flex flex-col items-center justify-center gap-1.5 py-4 px-8 pt-8 pb-4 text-center border-b border-gray-100">
+                        <div class="mx-auto w-12 h-12 bg-[#fef2ee] rounded-full flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e85d2a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <line x1="19" x2="19" y1="8" y2="14"></line>
+                                <line x1="22" x2="16" y1="11" y2="11"></line>
+                            </svg>
+                        </div>
+                        <h1 class="text-2xl text-[#0f172a] font-bold mb-2">Đăng ký tài khoản mới</h1>
+                        <p class="text-base text-[#64748b]">Trải nghiệm ẩm thực tuyệt vời cùng chúng tôi</p>
+                    </div>
+
+                    <div class="p-8 pt-6">
+                        <form method="post" action="@Url.Action("Register", "Account")" class="space-y-5">
+                            @Html.AntiForgeryToken()
+
+                            @if (!ViewData.ModelState.IsValid || ViewBag.Error != null)
+                            {
+                                <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm">
+                                    @Html.ValidationSummary(true, "")
+                                    @if (ViewBag.Error != null)
+                                    {<span>@ViewBag.Error</span>}
+                                </div>
+                            }
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="grid gap-2">
+                                    <label class="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">
+                                        Họ và tên <span class="text-[#ef4444]">*</span>
+                                    </label>
+                                    <input type="text" name="FullName" required placeholder="Nhập họ và tên của bạn" class="flex w-full px-3 py-1 text-base outline-none h-11 border bg-transparent border-gray-200 focus:ring-[3px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl transition-all" value="@(Model != null ? Model.FullName : "")" />
+                                </div>
+                                <div class="grid gap-2">
+                                    <label class="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">
+                                        Số điện thoại <span class="text-[#ef4444]">*</span>
+                                    </label>
+                                    <input type="text" name="PhoneNumber" required placeholder="Nhập số điện thoại" class="flex w-full px-3 py-1 text-base outline-none h-11 border bg-transparent border-gray-200 focus:ring-[3px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl transition-all" value="@(Model != null ? Model.PhoneNumber : "")" />
+                                </div>
+                            </div>
+
+                            <div class="grid gap-2">
+                                <label class="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">Email <span class="text-[#ef4444]">*</span></label>
+                                <input type="email" name="Email" required placeholder="example@email.com" class="flex w-full px-3 py-1 text-base outline-none h-11 border bg-transparent border-gray-200 focus:ring-[3px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl transition-all" value="@(Model != null ? Model.Email : "")" />
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="grid gap-2">
+                                    <label class="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">Mật khẩu <span class="text-[#ef4444]">*</span></label>
+                                    <input type="password" name="Password" required placeholder="Nhập mật khẩu (tối thiểu 6 ký tự)" class="flex w-full px-3 py-1 text-base outline-none h-11 border bg-transparent border-gray-200 focus:ring-[3px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl transition-all" />
+                                </div>
+                                <div class="grid gap-2">
+                                    <label class="flex items-center gap-2 text-sm font-semibold text-[#0f172a]">Xác nhận mật khẩu <span class="text-[#ef4444]">*</span></label>
+                                    <input type="password" name="ConfirmPassword" required placeholder="Nhập lại mật khẩu" class="flex w-full px-3 py-1 text-base outline-none h-11 border bg-transparent border-gray-200 focus:ring-[3px] focus:ring-[#e85d2a]/20 focus:border-[#e85d2a] rounded-xl transition-all" />
+                                </div>
+                            </div>
+
+                            <div class="pt-4">
+                                <button type="submit" class="w-full bg-[#e85d2a] hover:bg-[#c74d1f] text-white font-semibold h-12 rounded-xl text-base shadow-sm transition-all duration-200 flex justify-center items-center">
+                                    Đăng ký ngay
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="mt-6 text-center border-t border-gray-100 pt-6">
+                            <p class="text-sm text-[#64748b]">
+                                Bạn đã có tài khoản?
+                                <a href="@Url.Action("Login", "Account")" class="text-[#e85d2a] font-semibold hover:underline transition-colors duration-200 ml-1">Đăng nhập ngay</a>
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

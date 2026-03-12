@@ -1,0 +1,337 @@
+﻿@model RestaurantManagementSystem.Models.ViewModels.OrderManagementViewModel
+@using RestaurantManagementSystem.Models
+@{
+    ViewBag.Title = "Quản lý Đơn hàng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.ActiveMenu = "Orders";
+}
+
+<div class="w-full bg-[#f9fafb] min-h-screen pb-10">
+    <div class="container mx-auto px-8 py-10 max-w-[1400px]">
+
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Quản lý Đơn hàng</h2>
+                <p class="text-sm text-gray-500 mt-1">Theo dõi và xử lý đơn hàng theo thời gian thực</p>
+            </div>
+            <button onclick="window.location.reload()" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors border bg-white shadow-sm h-9 px-4 py-2 border-[#e85d2a] text-[#e85d2a] hover:bg-[#fef2ee]">
+                Làm mới dữ liệu
+            </button>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-10">
+            <div class="bg-white flex flex-col gap-6 rounded-xl border shadow-sm border-[#e5e7eb] hover:shadow-md transition-shadow duration-200">
+                <div class="py-4 px-6 flex flex-row items-center justify-between space-y-0 pb-2 border-b border-gray-50">
+                    <span class="text-sm font-medium text-[#64748b]">Doanh thu ước tính</span>
+                    <div class="bg-[#e85d2a]/10 p-2 rounded-full text-[#e85d2a]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="text-3xl font-bold text-[#0f172a]">@Model.EstimatedRevenue.ToString("N0") ₫</div>
+                    <p class="text-xs text-[#64748b] mt-1">Tổng doanh thu các đơn Hoàn tất</p>
+                </div>
+            </div>
+
+            <div class="bg-white flex flex-col gap-6 rounded-xl border shadow-sm border-[#e5e7eb] hover:shadow-md transition-shadow duration-200">
+                <div class="py-4 px-6 flex flex-row items-center justify-between space-y-0 pb-2 border-b border-gray-50">
+                    <span class="text-sm font-medium text-[#64748b]">Đơn chờ xác nhận</span>
+                    <div class="bg-[#f59e0b]/10 p-2 rounded-full text-[#f59e0b]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="text-3xl font-bold text-[#0f172a]">@Model.PendingOrders</div>
+                    <p class="text-xs text-[#64748b] mt-1">Cần xử lý ngay lập tức</p>
+                </div>
+            </div>
+
+            <div class="bg-white flex flex-col gap-6 rounded-xl border shadow-sm border-[#e5e7eb] hover:shadow-md transition-shadow duration-200">
+                <div class="py-4 px-6 flex flex-row items-center justify-between space-y-0 pb-2 border-b border-gray-50">
+                    <span class="text-sm font-medium text-[#64748b]">Bếp đang nấu</span>
+                    <div class="bg-[#0ea5e9]/10 p-2 rounded-full text-[#0ea5e9]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="text-3xl font-bold text-[#0f172a]">@Model.ProcessingOrders</div>
+                    <p class="text-xs text-[#64748b] mt-1">Đơn đang trong bếp</p>
+                </div>
+            </div>
+
+            <div class="bg-white flex flex-col gap-6 rounded-xl border shadow-sm border-[#e5e7eb] hover:shadow-md transition-shadow duration-200">
+                <div class="py-4 px-6 flex flex-row items-center justify-between space-y-0 pb-2 border-b border-gray-50">
+                    <span class="text-sm font-medium text-[#64748b]">Đơn hoàn thành</span>
+                    <div class="bg-[#10b981]/10 p-2 rounded-full text-[#10b981]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                    </div>
+                </div>
+                <div class="px-6 pb-6">
+                    <div class="text-3xl font-bold text-[#0f172a]">@Model.CompletedOrders</div>
+                    <p class="text-xs text-[#64748b] mt-1">Đã thanh toán thành công</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-gray-200 shadow-sm mb-6 flex flex-col md:flex-row gap-4 items-end md:items-center">
+            <div class="flex-1 w-full grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-medium text-gray-700">Tìm theo Mã đơn</span>
+                    <div class="relative">
+                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="filterOrderCode" onkeyup="filterTable()" class="h-9 w-full rounded-md border border-gray-300 pl-9 pr-3 text-sm focus:border-[#e85d2a] outline-none" placeholder="Nhập mã đơn...">
+                    </div>
+                </div>
+
+                <div class="space-y-1">
+                    <span class="text-xs font-medium text-gray-700">Mã Bàn</span>
+                    <input type="text" id="filterTableCode" onkeyup="filterTable()" class="h-9 w-full rounded-md border border-gray-300 px-3 text-sm focus:border-[#e85d2a] outline-none" placeholder="Ví dụ: Bàn 1">
+                </div>
+
+                <div class="space-y-1">
+                    <span class="text-xs font-medium text-gray-700">Trạng thái</span>
+                    <select id="filterStatus" onchange="filterTable()" class="h-9 w-full rounded-md border border-gray-300 px-3 text-sm focus:border-[#e85d2a] outline-none bg-white">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="0">Chờ xác nhận</option>
+                        <option value="1">Đã xác nhận</option>
+                        <option value="2">Đang chế biến</option>
+                        <option value="3">Đã phục vụ</option>
+                        <option value="4">Hoàn tất & TT</option>
+                        <option value="5">Đã hủy</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="flex items-end">
+                <button onclick="clearFilters()" class="h-9 px-4 bg-[#e85d2a] hover:bg-[#c74d1f] text-white rounded-md text-sm font-medium flex items-center justify-center transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg> Xóa lọc
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+            <div class="relative w-full overflow-x-auto min-h-[300px]">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-gray-50 border-b border-gray-200">
+                        <tr>
+                            <th class="h-10 px-6 py-3 font-semibold text-gray-700">Mã đơn</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-gray-700">Bàn</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-gray-700">Khách hàng</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-gray-700">Thời gian</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-gray-700">Tổng tiền</th>
+                            <th class="h-10 px-4 py-3 font-semibold text-gray-700">Trạng thái</th>
+                            <th class="h-10 px-6 py-3 font-semibold text-gray-700 text-right">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Orders != null && Model.Orders.Any())
+                        {
+                            foreach (var o in Model.Orders)
+                            {
+                                string customerName = o.User != null ? (o.User.FullName ?? o.User.Email) : "Khách vô danh";
+                                string tableName = o.Table != null ? o.Table.TableNumber : "Mang đi";
+
+                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors order-row"
+                                    data-code="@o.OrderNumber.ToLower()"
+                                    data-table="@tableName.ToLower()"
+                                    data-status="@((int)o.Status)">
+
+                                    <td class="px-6 py-3 font-bold text-gray-900">#@o.OrderNumber</td>
+
+                                    <td class="px-4 py-3">
+                                        <span class="inline-flex border border-gray-200 bg-white text-gray-700 font-medium px-2 py-0.5 rounded text-xs shadow-sm">
+                                            @tableName
+                                        </span>
+                                    </td>
+
+                                    <td class="px-4 py-3 text-gray-600 font-medium">@customerName</td>
+
+                                    <td class="px-4 py-3 text-gray-500 text-xs">@o.OrderDate.ToString("HH:mm dd/MM/yyyy")</td>
+
+                                    <td class="px-4 py-3 font-bold text-[#e85d2a]">@o.TotalAmount.ToString("N0") ₫</td>
+
+                                    <td class="px-4 py-3">
+                                        @* HIỂN THỊ ĐẦY ĐỦ 6 TRẠNG THÁI *@
+                                        @if (o.Status == OrderStatus.Pending)
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-yellow-100 text-yellow-800 border border-yellow-200">⏳ Chờ xác nhận</span>
+                                        }
+                                        else if (o.Status == OrderStatus.Confirmed)
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-blue-100 text-blue-700 border border-blue-200"><svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Đã xác nhận</span>
+                                        }
+                                        else if (o.Status == OrderStatus.Preparing)
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-orange-100 text-orange-700 border border-orange-200"><svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"></path><path d="M6 17h12"></path></svg>Đang chế biến</span>
+                                        }
+                                        else if (o.Status == OrderStatus.Serving)
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-purple-100 text-purple-700 border border-purple-200"><svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>Đã phục vụ</span>
+                                        }
+                                        else if (o.Status == OrderStatus.Completed)
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-green-100 text-green-700 border border-green-200"><svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Hoàn tất & TT</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-red-100 text-red-700 border border-red-200"><svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg>Đã hủy</span>
+                                        }
+                                    </td>
+
+                                    <td class="px-6 py-3 text-right">
+                                        @Html.AntiForgeryToken()
+                                        <div class="flex items-center justify-end gap-2 relative dropdown-container">
+
+                                            <button onclick="toggleDropdown(event, this)" class="h-8 w-8 rounded-md text-gray-500 hover:bg-gray-100 hover:text-[#e85d2a] flex items-center justify-center transition-colors">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                            </button>
+
+                                            <div class="dropdown-menu hidden absolute right-0 top-10 z-50 w-48 rounded-md bg-white shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none">
+                                                <div class="py-1 text-left">
+                                                    <div class="px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Cập nhật trạng thái</div>
+
+                                                    @if (o.Status == OrderStatus.Pending)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 1)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors">✅ Xác nhận đơn</button>
+                                                    }
+                                                    @if (o.Status == OrderStatus.Pending || o.Status == OrderStatus.Confirmed)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 2)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-orange-600 transition-colors">👨‍🍳 Đang chế biến</button>
+                                                    }
+                                                    @if (o.Status == OrderStatus.Preparing)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 3)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-purple-600 transition-colors">🍽 Đã phục vụ</button>
+                                                    }
+                                                    @if (o.Status == OrderStatus.Serving || o.Status == OrderStatus.Preparing || o.Status == OrderStatus.Confirmed)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 4)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-green-600 transition-colors">💲 Hoàn tất & TT</button>
+                                                    }
+
+                                                    @if (o.Status != OrderStatus.Completed && o.Status != OrderStatus.Cancelled)
+                                                    {
+                                                        <div class="border-t border-gray-100 my-1"></div>
+                                                        <button onclick="updateStatus(@o.OrderId, 5)" class="w-full text-left text-red-500 block px-4 py-2.5 text-sm hover:bg-red-50 transition-colors font-medium">Hủy đơn hàng</button>
+                                                    }
+
+                                                    <div class="border-t border-gray-100 my-1"></div>
+                                                    <button onclick="deleteOrder(@o.OrderId)" class="w-full text-left text-gray-400 block px-4 py-2 text-sm hover:bg-gray-100 transition-colors">Xóa vĩnh viễn</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <div id="noResultRow" class="hidden p-8 text-center text-gray-500 text-sm">Không tìm thấy đơn hàng nào phù hợp.</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function filterTable() {
+        var searchCode = document.getElementById('filterOrderCode').value.toLowerCase();
+        var searchTable = document.getElementById('filterTableCode').value.toLowerCase();
+        var statusFilter = document.getElementById('filterStatus').value;
+
+        var rows = document.querySelectorAll('.order-row');
+        var visibleCount = 0;
+
+        rows.forEach(row => {
+            var code = row.getAttribute('data-code');
+            var table = row.getAttribute('data-table');
+            var status = row.getAttribute('data-status');
+
+            var matchCode = code.includes(searchCode);
+            var matchTable = table.includes(searchTable);
+            var matchStatus = (statusFilter === 'all') || (status === statusFilter);
+
+            if (matchCode && matchTable && matchStatus) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        document.getElementById('noResultRow').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function clearFilters() {
+        document.getElementById('filterOrderCode').value = '';
+        document.getElementById('filterTableCode').value = '';
+        document.getElementById('filterStatus').value = 'all';
+        filterTable();
+    }
+
+    function toggleDropdown(event, btn) {
+        event.stopPropagation();
+        let currentMenu = btn.nextElementSibling;
+
+        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+            if (menu !== currentMenu) menu.classList.add('hidden');
+        });
+
+        currentMenu.classList.toggle('hidden');
+    }
+
+    window.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown-container')) {
+            document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.add('hidden'));
+        }
+    });
+
+    function updateStatus(id, newStatus) {
+        if (newStatus === 5) {
+            if (!confirm("Bạn có chắc chắn muốn HỦY đơn hàng này?")) return;
+        }
+
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        var formData = new URLSearchParams();
+        formData.append('id', id);
+        formData.append('status', newStatus);
+        formData.append('__RequestVerificationToken', token);
+
+        fetch('@Url.Action("UpdateStatus", "Orders")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: formData.toString()
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                window.location.reload();
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Lỗi hệ thống khi cập nhật trạng thái!");
+        });
+    }
+
+    function deleteOrder(id) {
+        if (!confirm("Bạn có chắc chắn muốn XÓA VĨNH VIỄN đơn hàng này khỏi hệ thống?")) return;
+
+        const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+        var formData = new URLSearchParams();
+        formData.append('id', id);
+        formData.append('__RequestVerificationToken', token);
+
+        fetch('@Url.Action("DeleteOrder", "Orders")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: formData.toString()
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) window.location.reload();
+            else alert(data.message);
+        })
+        .catch(err => { console.error(err); alert("Lỗi hệ thống!"); });
+    }
+</script>

@@ -1,0 +1,16 @@
+﻿using Microsoft.AspNet.SignalR;
+
+namespace RestaurantManagementSystem
+{
+    public class SignalRUserIdProvider : IUserIdProvider
+    {
+        public string GetUserId(IRequest request)
+        {
+            if (request.User != null && request.User.Identity.IsAuthenticated)
+            {
+                return request.User.Identity.Name;
+            }
+            return null;
+        }
+    }
+}

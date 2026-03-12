@@ -1,0 +1,7 @@
+# Ep tat ca cac file code va giao dien luu duoi dang UTF-8 with signature (BOM)
+[*]
+charset = utf-8-bom
+
+# Danh rieng cho C# va Razor View
+[*.{cs,cshtml}]
+charset = utf-8-bom
