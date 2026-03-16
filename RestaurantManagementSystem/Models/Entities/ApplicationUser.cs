@@ -1,4 +1,4 @@
-﻿using RestaurantManagementSystem.Models.Enums;
+﻿using RestaurantManagementSystem.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
 

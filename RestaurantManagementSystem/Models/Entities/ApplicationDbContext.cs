@@ -19,11 +19,7 @@ namespace RestaurantManagementSystem.Models
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<Order>()
-                .HasOptional(o => o.Billing)
-                .WithRequired(b => b.Order);
-
             base.OnModelCreating(modelBuilder);
         }
     }
-} 
+}

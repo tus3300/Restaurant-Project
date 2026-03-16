@@ -6,9 +6,8 @@
     <title>@ViewBag.Title - Quản trị viên</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -17,12 +16,11 @@
 </head>
 <body class="antialiased bg-[#f9fafb]">
     <div class="flex h-screen overflow-hidden">
-
         <div class="flex-shrink-0">
             <aside class="w-[260px] h-screen bg-[#ffffff] border-r border-[#e5e7eb] flex flex-col flex-shrink-0">
                 <div class="p-6 border-b border-[#e5e7eb] flex-shrink-0">
                     <h1 class="text-[20px] font-semibold text-[#e85d2a]">Quản trị viên</h1>
-                    <p class="text-[14px] text-[#64748b] mt-1">Hệ thống quản lý nhà hàng</p>
+                    <p class="text-[14px] text-[#64748b] mt-1">Hệ thống quản lý nhà hàng T&T</p>
                 </div>
 
                 <nav class="flex-1 overflow-y-auto py-4 px-3">
@@ -35,7 +33,6 @@
                                 <span class="flex-1 text-left">Bảng điều khiển</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="@Url.Action("Index", "Products")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Products" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
                                 <span class="@(ViewBag.ActiveMenu == "Products" ? "text-[#e85d2a]" : "text-[#64748b]")">
@@ -44,7 +41,6 @@
                                 <span class="flex-1 text-left">QL sản phẩm & danh mục</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="@Url.Action("Index", "Tables")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Tables" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
                                 <span class="@(ViewBag.ActiveMenu == "Tables" ? "text-[#e85d2a]" : "text-[#64748b]")">
@@ -53,7 +49,6 @@
                                 <span class="flex-1 text-left">Quản lý bàn</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="@Url.Action("Index", "Reservations")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Reservations" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
                                 <span class="@(ViewBag.ActiveMenu == "Reservations" ? "text-[#e85d2a]" : "text-[#64748b]")">
@@ -63,7 +58,6 @@
                                 <span id="support-badge" class="hidden bg-red-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full animate-pulse">0</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="@Url.Action("Index", "Orders")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Orders" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
                                 <span class="@(ViewBag.ActiveMenu == "Orders" ? "text-[#e85d2a]" : "text-[#64748b]")">
@@ -72,7 +66,6 @@
                                 <span class="flex-1 text-left">Quản lý đơn hàng</span>
                             </a>
                         </li>
-
                         <li>
                             <a href="@Url.Action("Index", "Billings")" class="w-full flex items-center gap-3 px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 @(ViewBag.ActiveMenu == "Billings" ? "bg-[#fef2ee] text-[#e85d2a] shadow-[0px_1px_3px_rgba(0,0,0,0.06)]" : "text-[#0f172a] hover:bg-[#f9fafb] hover:text-[#e85d2a]")">
                                 <span class="@(ViewBag.ActiveMenu == "Billings" ? "text-[#e85d2a]" : "text-[#64748b]")">
@@ -101,7 +94,6 @@
                 @RenderBody()
             </main>
         </div>
-
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -114,7 +106,7 @@
 
         function refreshAdminData() {
             $.ajax({
-                url: '@Url.Action("GetRealtimeData", "Admin")', 
+                url: '@Url.Action("GetRealtimeData", "Admin")',
                 type: 'GET',
                 success: function(res) {
                     var badge = document.getElementById('support-badge');
@@ -137,14 +129,15 @@
 
             hub.client.updateAdminData = function () {
                 refreshAdminData();
+                toastr.info('Vừa có tương tác mới từ Khách hàng!');
 
-                toastr.info('Vừa có cập nhật mới từ Khách hàng!');
-
-                if(window.location.href.indexOf("Reservations") > -1) {
-                    setTimeout(function() { window.location.reload(); }, 1500);
+                var currentUrl = window.location.href;
+                if(currentUrl.indexOf("Reservations") > -1 || currentUrl.indexOf("Orders") > -1 || currentUrl.indexOf("Tables") > -1) {
+                    setTimeout(function() {
+                        window.location.reload();
+                    }, 1500);
                 }
             };
-
             $.connection.hub.start().done(function () {
                 console.log("Admin: Kết nối Real-time thành công.");
             });

@@ -5,6 +5,10 @@
     Layout = "~/Views/Shared/_FrontendLayout.cshtml";
 }
 
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
 <section class="w-full bg-[#f9fafb] min-h-[80vh] pt-6 pb-20">
     <div class="container mx-auto px-4 md:px-8 max-w-[1100px]">
 
@@ -95,11 +99,16 @@
                             bool isDineIn = order.TableId != null;
                             string tableNameDisplay = isDineIn && order.Table != null ? $"Bàn {order.Table.TableNumber}" : "Mua mang về";
 
-                            string itemsHtml = "";
-                            foreach (var detail in order.OrderItems)
+                            // Dữ liệu JS cho Popup thanh toán
+                            var itemsListForJson = order.OrderItems.Select(oi => new
                             {
-                                itemsHtml += $"<div class='flex justify-between mb-1'><span class='font-medium text-gray-800'>{detail.Quantity}x {detail.Product.ProductName}</span><span class='text-gray-600'>{(detail.UnitPrice * detail.Quantity).ToString("N0")} đ</span></div>";
-                            }
+                                name = oi.Product?.ProductName ?? "Sản phẩm",
+                                qty = oi.Quantity,
+                                price = (oi.UnitPrice * oi.Quantity).ToString("N0")
+                            }).ToList();
+                            string itemsJson = Newtonsoft.Json.JsonConvert.SerializeObject(itemsListForJson);
+
+                            int totalItems = order.OrderItems.Sum(oi => oi.Quantity);
 
                             <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
                                 <div class="flex justify-between items-center border-b border-gray-50 pb-3 mb-4">
@@ -111,11 +120,38 @@
                                     <span class="px-3 py-1 text-xs font-semibold rounded-md @statusColor">@statusText</span>
                                 </div>
 
-                                <div class="space-y-2.5">
-                                    @Html.Raw(itemsHtml)
+                                <div class="mb-4">
+                                    <button type="button" onclick="toggleOrderDetails('details-@order.OrderId', 'icon-@order.OrderId')" class="text-sm font-semibold text-[#e85d2a] hover:text-[#c74d1f] flex items-center gap-1.5 transition-colors focus:outline-none">
+                                        <span>Xem chi tiết (@totalItems món)</span>
+                                        <svg id="icon-@order.OrderId" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                                    </button>
+
+                                    <div id="details-@order.OrderId" class="hidden mt-3 bg-gray-50/80 rounded-lg p-4 border border-gray-100">
+                                        <ul class="space-y-2.5">
+                                            @if (order.OrderItems != null && order.OrderItems.Any())
+                                            {
+                                                foreach (var detail in order.OrderItems)
+                                                {
+                                                    <li class="flex justify-between items-start text-sm">
+                                                        <div class="flex-1 pr-4">
+                                                            <span class="font-bold text-gray-700">@detail.Quantity x</span>
+                                                            <span class="text-gray-600 ml-1">@(detail.Product != null ? detail.Product.ProductName : "Sản phẩm")</span>
+                                                        </div>
+                                                        <div class="font-semibold text-gray-800 whitespace-nowrap">
+                                                            @((detail.UnitPrice * detail.Quantity).ToString("N0")) ₫
+                                                        </div>
+                                                    </li>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <li class="text-sm text-gray-400 italic">Không tải được thông tin món ăn.</li>
+                                            }
+                                        </ul>
+                                    </div>
                                 </div>
 
-                                <div class="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                                <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
                                     <div>
                                         <span class="text-sm text-gray-500 font-medium">Tổng tiền thanh toán:</span>
                                         <span class="text-xl font-bold text-[#e85d2a] ml-2">@order.TotalAmount.ToString("N0") ₫</span>
@@ -123,8 +159,14 @@
 
                                     @if (isPending)
                                     {
-                                        <button onclick="openPaymentModal(@order.OrderId, '@order.OrderNumber', '@tableNameDisplay', '@order.TotalAmount.ToString("N0")', @((int)order.TotalAmount), '@Html.Raw(HttpUtility.JavaScriptStringEncode(itemsHtml))')"
-                                                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-sm">
+                                        <button onclick="openPaymentModal(this)"
+                                                data-id="@order.OrderId"
+                                                data-no="@order.OrderNumber"
+                                                data-table="@tableNameDisplay"
+                                                data-totalstr="@order.TotalAmount.ToString("N0")"
+                                                data-totalraw="@((int)order.TotalAmount)"
+                                                data-items='@itemsJson'
+                                                class="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition-colors">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
                                             Thanh toán trực tuyến
                                         </button>
@@ -172,7 +214,7 @@
                 </div>
                 <img id="qrImage" src="" alt="Mã QR" class="w-48 h-48 object-contain hidden"
                      onload="document.getElementById('qrLoading').style.display='none'; this.classList.remove('hidden');"
-                     onerror="document.getElementById('qrLoading').innerHTML='<span class=\'text-red-500 font-bold\'>Lỗi: Không tìm thấy ảnh.</span><br/><span class=\'text-xs text-gray-500\'>Hãy chắc chắn bạn đã để ảnh tại:<br/>/Content/Images/my-qr.jpg</span>';" />
+                     onerror="document.getElementById('qrLoading').innerHTML='<span class=\'text-red-500 font-bold\'>Lỗi tạo mã từ máy chủ VietQR.</span>';" />
             </div>
 
             <div class="flex gap-3 w-full mt-2">
@@ -184,6 +226,20 @@
 </div>
 
 <script>
+    // XỬ LÝ NÚT XỔ XUỐNG / THU GỌN MÓN ĂN
+    function toggleOrderDetails(detailsId, iconId) {
+        var detailsDiv = document.getElementById(detailsId);
+        var iconSvg = document.getElementById(iconId);
+
+        if (detailsDiv.classList.contains('hidden')) {
+            detailsDiv.classList.remove('hidden');
+            iconSvg.classList.add('rotate-180');
+        } else {
+            detailsDiv.classList.add('hidden');
+            iconSvg.classList.remove('rotate-180');
+        }
+    }
+
     function switchTab(tabId, title, desc) {
         document.getElementById('page-title').innerText = title;
         document.getElementById('page-desc').innerText = desc;
@@ -212,14 +268,24 @@
     function confirmCancel(id) {
         if(confirm("Bạn có chắc chắn muốn hủy đặt bàn này không?")) {
             $.ajax({
-                url: '@Url.Action("CancelReservation", "Home")', type: 'POST', data: { id: id },
+                url: '@Url.Action("CancelReservation", "Home")', type: 'POST',
+                data: {
+                    id: id,
+                    __RequestVerificationToken: document.querySelector('input[name="__RequestVerificationToken"]')?.value
+                },
                 success: function(res) { if(res.success) location.reload(); else alert(res.message); }
             });
         }
     }
 
-    // HÀM MỞ POPUP THANH TOÁN (SINH QR TỰ ĐỘNG)
-    function openPaymentModal(orderId, orderNo, tableNo, totalAmountStr, rawAmount, itemsHtmlStr) {
+    function openPaymentModal(btn) {
+        const orderId = btn.getAttribute('data-id');
+        const orderNo = btn.getAttribute('data-no');
+        const tableNo = btn.getAttribute('data-table');
+        const totalAmountStr = btn.getAttribute('data-totalstr');
+        const rawAmount = btn.getAttribute('data-totalraw');
+        const itemsJson = btn.getAttribute('data-items');
+
         const modal = document.getElementById('paymentModal');
         const modalContent = document.getElementById('paymentModalContent');
         modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -229,37 +295,35 @@
             modalContent.classList.remove('scale-95'); modalContent.classList.add('scale-100');
         }, 10);
 
-        // 1. Gắn thẳng dữ liệu chữ ngay lập tức
         document.getElementById('payOrderNo').innerText = "#" + orderNo;
         document.getElementById('payTableNo').innerText = tableNo;
         document.getElementById('payTotal').innerText = totalAmountStr + " ₫";
-        document.getElementById('payItemsList').innerHTML = itemsHtmlStr;
 
-        // 2. SINH MÃ QR ĐỘNG (Dùng thông tin từ ảnh của bạn)
+        try {
+            const items = JSON.parse(itemsJson);
+            let itemsHtml = '';
+            items.forEach(item => {
+                itemsHtml += `<div class='flex justify-between mb-1'><span class='font-medium text-gray-800'>${item.qty}x ${item.name}</span><span class='text-gray-600'>${item.price} đ</span></div>`;
+            });
+            document.getElementById('payItemsList').innerHTML = itemsHtml;
+        } catch(e) {
+            document.getElementById('payItemsList').innerHTML = "Lỗi hiển thị món ăn.";
+        }
+
         const qrImg = document.getElementById('qrImage');
         qrImg.classList.add('hidden');
         document.getElementById('qrLoading').style.display = 'block';
         document.getElementById('qrLoading').innerHTML = 'Đang tạo mã QR...';
 
-        const bankId = "MB"; 
-        const accNo = "623072003"; 
-        const accountName = "NGUYEN VAN TU"; 
+        const bankId = "MB";
+        const accNo = "623072003";
+        const accountName = "NGUYEN VAN TU";
 
         const addInfoEncoded = encodeURIComponent("Thanh toan don " + orderNo);
         const accountNameEncoded = encodeURIComponent(accountName);
 
         const qrUrl = `https://img.vietqr.io/image/${bankId}-${accNo}-compact2.png?amount=${rawAmount}&addInfo=${addInfoEncoded}&accountName=${accountNameEncoded}`;
-
         qrImg.src = qrUrl;
-
-        qrImg.onload = function () {
-            document.getElementById('qrLoading').style.display = 'none';
-            this.classList.remove('hidden');
-        };
-
-        qrImg.onerror = function () {
-            document.getElementById('qrLoading').innerHTML = '<span class="text-red-500 font-bold">Lỗi tạo mã từ máy chủ VietQR.</span>';
-        };
 
         document.getElementById('btnConfirmPaid').setAttribute('onclick', `confirmPayment(${orderId})`);
     }
@@ -285,4 +349,33 @@
             }
         });
     }
+</script>
+
+<script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+<script src="~/signalr/hubs"></script>
+<script>
+    $(function () {
+        toastr.options = { "positionClass": "toast-top-right", "timeOut": "3000" };
+
+        if ($.connection && $.connection.restaurantHub) {
+            var hub = $.connection.restaurantHub;
+
+            hub.client.updateAdminData = function () {
+                if (typeof toastr !== 'undefined') {
+                    toastr.success('Trạng thái đơn của bạn vừa được cập nhật!');
+                }
+
+                setTimeout(function () {
+                    window.location.reload();
+                }, 2000);
+            };
+            $.connection.hub.start().done(function () {
+                console.log("Khách hàng: Kết nối Lắng nghe Real-time thành công.");
+            }).fail(function (err) {
+                console.error("SignalR Lỗi kết nối: " + err);
+            });
+        } else {
+            console.error("Không tìm thấy Hub SignalR. Hãy kiểm tra lại file /signalr/hubs");
+        }
+    });
 </script>

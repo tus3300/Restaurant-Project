@@ -199,6 +199,10 @@
     <Compile Include="Migrations\202603082041019_AddIsSupportRequested.Designer.cs">
       <DependentUpon>202603082041019_AddIsSupportRequested.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\202603161739463_RecreateBillingTable.cs" />
+    <Compile Include="Migrations\202603161739463_RecreateBillingTable.Designer.cs">
+      <DependentUpon>202603161739463_RecreateBillingTable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Models\Entities\ApplicationDbContext.cs" />
     <Compile Include="Models\Entities\ApplicationUser.cs" />
@@ -312,6 +316,7 @@
     <Content Include="Views\Home\Order.cshtml" />
     <Content Include="Views\Home\History.cshtml" />
     <Content Include="Views\Home\Booking.cshtml" />
+    <Content Include="Views\Account\VerifyEmail.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
@@ -355,6 +360,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\202603082041019_AddIsSupportRequested.resx">
       <DependentUpon>202603082041019_AddIsSupportRequested.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\202603161739463_RecreateBillingTable.resx">
+      <DependentUpon>202603161739463_RecreateBillingTable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <PropertyGroup>

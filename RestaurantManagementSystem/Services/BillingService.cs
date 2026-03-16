@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 using RestaurantManagementSystem.Models;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.Entities;
 
 namespace RestaurantManagementSystem.Services

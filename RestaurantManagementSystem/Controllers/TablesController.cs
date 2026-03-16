@@ -1,6 +1,6 @@
 ﻿using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.Entities;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.ViewModels;
 using System;
 using System.Linq;

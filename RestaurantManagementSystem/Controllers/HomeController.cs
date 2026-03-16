@@ -1,6 +1,6 @@
 ﻿using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.Entities;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -35,7 +35,8 @@ namespace RestaurantManagementSystem.Controllers
                 Tables = new List<Table>(),
                 HasSearched = false,
                 SelectedDate = DateTime.Today,
-                SelectedGuests = 2
+                SelectedGuests = 2,
+                TableVisualStates = new Dictionary<int, string>()
             };
             return View(viewModel);
         }
@@ -43,39 +44,54 @@ namespace RestaurantManagementSystem.Controllers
         [HttpPost]
         public ActionResult Booking(DateTime searchDate, TimeSpan searchTime, int searchGuests)
         {
-            var allTables = _db.Tables.Where(t => t.IsActive && t.Capacity >= searchGuests).ToList();
+            var allTables = _db.Tables.Where(t => t.IsActive && t.Status != TableStatus.OutOfOrder && t.Capacity >= searchGuests).ToList();
 
-            TimeSpan safeSearchTime = new TimeSpan(searchTime.Hours, searchTime.Minutes, searchTime.Seconds);
+            TimeSpan safeSearchTime = new TimeSpan(searchTime.Hours, searchTime.Minutes, 0);
 
-            // Tạo khung giờ chặn (± 2 tiếng)
             var startTimeLimit = safeSearchTime.Subtract(new TimeSpan(2, 0, 0));
             if (startTimeLimit < TimeSpan.Zero) startTimeLimit = TimeSpan.Zero;
 
             var endTimeLimit = safeSearchTime.Add(new TimeSpan(2, 0, 0));
             if (endTimeLimit >= new TimeSpan(24, 0, 0)) endTimeLimit = new TimeSpan(23, 59, 59);
 
-            // Lọc các bàn có lịch chồng lấn. Dùng dấu < và > thay vì <= để khách sau có thể đặt ngay khi khách trước vừa hết giờ.
-            var reservedTableIds = _db.Reservations
+            var overlappingReservations = _db.Reservations
                 .Where(r => r.ReservationDate == searchDate.Date &&
-                            r.Status != ReservationStatus.Cancelled &&
-                            r.Status != ReservationStatus.Completed &&
+                            (r.Status == ReservationStatus.Pending || r.Status == ReservationStatus.Confirmed) &&
                             r.ReservationTime > startTimeLimit &&
                             r.ReservationTime < endTimeLimit)
-                .Select(r => r.TableId)
+                .Select(r => new { r.TableId, r.Status })
                 .ToList();
+
+            var tableVisualStates = new Dictionary<int, string>();
+            int availableCount = 0;
 
             foreach (var t in allTables)
             {
-                t.Status = reservedTableIds.Contains(t.TableId) ? TableStatus.Reserved : TableStatus.Available;
+                var res = overlappingReservations.FirstOrDefault(r => r.TableId == t.TableId);
+
+                if (res != null)
+                {
+                    if (res.Status == ReservationStatus.Pending)
+                        tableVisualStates[t.TableId] = "Pending";
+                    else
+                        tableVisualStates[t.TableId] = "Reserved";
+                }
+                else
+                {
+                    tableVisualStates[t.TableId] = "Available";
+                    availableCount++;
+                }
             }
 
             var viewModel = new BookingViewModel
             {
-                Tables = allTables.OrderBy(t => t.Status).ThenBy(t => t.Capacity).ThenBy(t => t.TableNumber).ToList(),
+                Tables = allTables.OrderBy(t => tableVisualStates.ContainsKey(t.TableId) ? tableVisualStates[t.TableId] : "Available").ThenBy(t => t.Capacity).ThenBy(t => t.TableNumber).ToList(),
                 HasSearched = true,
                 SelectedDate = searchDate,
                 SelectedTime = safeSearchTime,
-                SelectedGuests = searchGuests
+                SelectedGuests = searchGuests,
+                AvailableTablesCount = availableCount,
+                TableVisualStates = tableVisualStates
             };
 
             return View(viewModel);
@@ -90,12 +106,16 @@ namespace RestaurantManagementSystem.Controllers
             try
             {
                 var table = _db.Tables.FirstOrDefault(t => t.TableNumber == TableNumber);
-                if (table == null) return RedirectToAction("Booking");
+                if (table == null || table.Status == TableStatus.OutOfOrder)
+                {
+                    TempData["ErrorMessage"] = "Rất tiếc! Bàn này không tồn tại hoặc đang bảo trì.";
+                    return RedirectToAction("Booking");
+                }
 
                 string userEmail = User.Identity.Name;
                 var user = _db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
 
-                TimeSpan safeTime = new TimeSpan(HiddenTime.Hours, HiddenTime.Minutes, HiddenTime.Seconds);
+                TimeSpan safeTime = new TimeSpan(HiddenTime.Hours, HiddenTime.Minutes, 0);
 
                 var startTimeLimit = safeTime.Subtract(new TimeSpan(2, 0, 0));
                 var endTimeLimit = safeTime.Add(new TimeSpan(2, 0, 0));
@@ -103,8 +123,7 @@ namespace RestaurantManagementSystem.Controllers
                 var isAlreadyBooked = _db.Reservations.Any(r =>
                     r.TableId == table.TableId &&
                     r.ReservationDate == HiddenDate.Date &&
-                    r.Status != ReservationStatus.Cancelled &&
-                    r.Status != ReservationStatus.Completed &&
+                    (r.Status == ReservationStatus.Pending || r.Status == ReservationStatus.Confirmed) &&
                     r.ReservationTime > startTimeLimit &&
                     r.ReservationTime < endTimeLimit);
 
@@ -129,14 +148,9 @@ namespace RestaurantManagementSystem.Controllers
                 };
 
                 _db.Reservations.Add(reservation);
-                _db.SaveChanges(); 
+                _db.SaveChanges();
 
-                Session["CurrentTableId"] = table.TableId;
-                Session["CurrentTableNumber"] = table.TableNumber;
-                Session["CurrentReservationTime"] = HiddenDate.Date + safeTime;
-
-                TempData["SuccessMessage"] = "Đặt bàn thành công!";
-                TempData["ShowOrderPrompt"] = true;
+                TempData["SuccessMessage"] = "Gửi yêu cầu đặt bàn thành công! Vui lòng chờ Admin phê duyệt để bắt đầu gọi món.";
 
                 var hubContext = GlobalHost.ConnectionManager.GetHubContext<RestaurantHub>();
                 hubContext.Clients.All.updateAdminData();
@@ -149,6 +163,7 @@ namespace RestaurantManagementSystem.Controllers
                 return RedirectToAction("Booking");
             }
         }
+
         public ActionResult Order(bool clearTable = false)
         {
             if (clearTable)
@@ -163,6 +178,25 @@ namespace RestaurantManagementSystem.Controllers
             viewModel.FeaturedProducts = _db.Products.Include(p => p.Category)
                                             .Where(p => p.IsAvailable)
                                             .OrderBy(p => p.CategoryId).ToList();
+
+            if (Session["CurrentTableId"] != null && Request.IsAuthenticated)
+            {
+                string userEmail = User.Identity.Name;
+                var user = _db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
+                if (user != null)
+                {
+                    int currentTableId = Convert.ToInt32(Session["CurrentTableId"]);
+                    var existingOrder = _db.Orders.Include(o => o.OrderItems.Select(oi => oi.Product))
+                        .FirstOrDefault(o => o.UserId == user.UserId && o.TableId == currentTableId && o.Status == OrderStatus.Pending);
+
+                    if (existingOrder != null)
+                    {
+                        ViewBag.ExistingOrderItems = existingOrder.OrderItems.ToList();
+                        ViewBag.ExistingTotal = existingOrder.TotalAmount;
+                    }
+                }
+            }
+
             return View(viewModel);
         }
 
@@ -181,6 +215,7 @@ namespace RestaurantManagementSystem.Controllers
 
         [HttpPost]
         [System.Web.Mvc.Authorize]
+        [ValidateAntiForgeryToken]
         public JsonResult CancelReservation(int id)
         {
             try
@@ -243,6 +278,13 @@ namespace RestaurantManagementSystem.Controllers
                     };
 
                     _db.Billings.Add(billing);
+
+                    if (order.TableId != null)
+                    {
+                        var table = _db.Tables.Find(order.TableId);
+                        if (table != null) table.Status = TableStatus.Available;
+                    }
+
                     _db.SaveChanges();
 
                     var hubContext = GlobalHost.ConnectionManager.GetHubContext<RestaurantHub>();
@@ -253,8 +295,7 @@ namespace RestaurantManagementSystem.Controllers
                         <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 10px;'>
                             <h2 style='color: #e85d2a; text-align: center;'>Nhà Hàng T&T - Hóa Đơn Điện Tử</h2>
                             <p>Xin chào <strong>{user.FullName}</strong>,</p>
-                            <p>Cảm ơn bạn đã đặt món và thanh toán thành công. Dưới đây là thông tin đơn hàng của bạn:</p>
-                            
+                            <p>Cảm ơn bạn đã đặt món và thanh toán thành công.</p>
                             <table style='width: 100%; border-collapse: collapse; margin-top: 15px;'>
                                 <tr style='background-color: #f9fafb; border-bottom: 2px solid #ddd;'>
                                     <th style='padding: 10px; text-align: left;'>Mã đơn:</th>
@@ -265,7 +306,6 @@ namespace RestaurantManagementSystem.Controllers
                                     <td style='padding: 10px; text-align: right;'>{tableInfo}</td>
                                 </tr>
                             </table>
-
                             <h4 style='margin-top: 20px;'>Chi tiết món ăn:</h4>
                             <table style='width: 100%; border-collapse: collapse;'>";
 
@@ -280,15 +320,7 @@ namespace RestaurantManagementSystem.Controllers
 
                     emailBody += $@"
                             </table>
-                            
                             <h3 style='text-align: right; color: #e85d2a; margin-top: 15px;'>Tổng thanh toán: {order.TotalAmount.ToString("N0")} VNĐ</h3>
-                            
-                            <div style='background-color: #fff3cd; color: #856404; padding: 15px; border-radius: 8px; margin-top: 25px; text-align: center; border: 1px solid #ffeeba;'>
-                                <strong>Lưu ý quan trọng:</strong><br/>
-                                Khi đến cửa hàng, bạn vui lòng đưa màn hình email này cho nhân viên để được phục vụ nhanh nhất!
-                            </div>
-                            
-                            <p style='text-align: center; color: #888; font-size: 12px; margin-top: 30px;'>© {DateTime.Now.Year} Hệ thống quản lý Nhà hàng T&T.</p>
                         </div>";
 
                     try
@@ -303,24 +335,14 @@ namespace RestaurantManagementSystem.Controllers
                         SmtpClient smtp = new SmtpClient();
                         smtp.Send(mail);
                     }
-                    catch (Exception mailEx)
-                    {
-                        return Json(new { success = true, message = "Thanh toán thành công trên hệ thống, nhưng có lỗi khi gửi email hóa đơn: " + mailEx.Message });
-                    }
+                    catch (Exception mailEx) { return Json(new { success = true, message = "Lỗi gửi email: " + mailEx.Message }); }
 
-                    return Json(new
-                    {
-                        success = true,
-                        message = "Thanh toán thành công! Hóa đơn điện tử đã được gửi về email của bạn."
-                    });
+                    return Json(new { success = true, message = "Thanh toán thành công!" });
                 }
 
-                return Json(new { success = false, message = "Đơn hàng này đã được thanh toán hoặc không hợp lệ." });
+                return Json(new { success = false, message = "Đơn hàng không hợp lệ." });
             }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = "Lỗi hệ thống: " + ex.Message });
-            }
+            catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
         }
 
         [HttpGet]
@@ -329,15 +351,9 @@ namespace RestaurantManagementSystem.Controllers
             try
             {
                 var order = _db.Orders.FirstOrDefault(o => o.OrderId == orderId);
+                if (order == null) return Json(new { success = false, message = "Không tìm thấy đơn hàng." }, JsonRequestBehavior.AllowGet);
 
-                if (order == null)
-                    return Json(new { success = false, message = "Không tìm thấy đơn hàng trong CSDL." }, JsonRequestBehavior.AllowGet);
-
-                var orderItems = _db.OrderItems
-                                    .Include(oi => oi.Product)
-                                    .Where(oi => oi.OrderId == orderId)
-                                    .ToList();
-
+                var orderItems = _db.OrderItems.Include(oi => oi.Product).Where(oi => oi.OrderId == orderId).ToList();
                 var itemsStr = orderItems.Select(i => new {
                     ProductName = i.Product != null ? i.Product.ProductName : "Món ăn",
                     Quantity = i.Quantity,
@@ -347,20 +363,9 @@ namespace RestaurantManagementSystem.Controllers
                 var table = _db.Tables.FirstOrDefault(t => t.TableId == order.TableId);
                 string tableName = table != null ? $"Bàn {table.TableNumber}" : "Mua mang về";
 
-                return Json(new
-                {
-                    success = true,
-                    orderNumber = order.OrderNumber,
-                    tableNumber = tableName,
-                    totalAmountStr = order.TotalAmount.ToString("N0"),
-                    items = itemsStr
-                }, JsonRequestBehavior.AllowGet);
+                return Json(new { success = true, orderNumber = order.OrderNumber, tableNumber = tableName, totalAmountStr = order.TotalAmount.ToString("N0"), items = itemsStr }, JsonRequestBehavior.AllowGet);
             }
-            catch (Exception ex)
-            {
-                string errorMsg = ex.InnerException != null ? ex.InnerException.Message : ex.Message;
-                return Json(new { success = false, message = "Lỗi C#: " + errorMsg }, JsonRequestBehavior.AllowGet);
-            }
+            catch (Exception ex) { return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet); }
         }
 
         [HttpPost]
@@ -372,16 +377,9 @@ namespace RestaurantManagementSystem.Controllers
                 if (product == null) return Json(new { success = false, message = "Không tìm thấy món ăn!" });
 
                 var cart = Session["Cart"] as List<CartItem> ?? new List<CartItem>();
-
                 var existingItem = cart.FirstOrDefault(c => c.Product.ProductId == productId);
-                if (existingItem != null)
-                {
-                    existingItem.Quantity++;
-                }
-                else
-                {
-                    cart.Add(new CartItem { Product = product, Quantity = 1 });
-                }
+                if (existingItem != null) existingItem.Quantity++;
+                else cart.Add(new CartItem { Product = product, Quantity = 1 });
 
                 Session["Cart"] = cart;
 
@@ -400,10 +398,7 @@ namespace RestaurantManagementSystem.Controllers
                     totalAmount = cart.Sum(c => c.TotalPrice).ToString("N0")
                 });
             }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message });
-            }
+            catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
         }
 
         [HttpPost]
@@ -439,10 +434,7 @@ namespace RestaurantManagementSystem.Controllers
                 }
                 return Json(new { success = false });
             }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message });
-            }
+            catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
         }
 
         public ActionResult GetCartPartial()
@@ -454,67 +446,86 @@ namespace RestaurantManagementSystem.Controllers
         [HttpPost]
         public ActionResult CheckoutOrder()
         {
-            if (!Request.IsAuthenticated)
-            {
-                return Json(new { success = false, redirectUrl = Url.Action("Login", "Account") });
-            }
+            if (!Request.IsAuthenticated) return Json(new { success = false, redirectUrl = Url.Action("Login", "Account") });
 
             var cart = Session["Cart"] as List<CartItem>;
-            if (cart == null || !cart.Any())
-            {
-                return Json(new { success = false, message = "Giỏ hàng của bạn đang trống!" });
-            }
+            if (cart == null || !cart.Any()) return Json(new { success = false, message = "Giỏ hàng trống!" });
 
             try
             {
                 string userEmail = User.Identity.Name;
                 var user = _db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
 
-                int? currentTableId = null;
-                if (Session["CurrentTableId"] != null)
-                {
-                    currentTableId = Convert.ToInt32(Session["CurrentTableId"]);
-                }
+                int? currentTableId = Session["CurrentTableId"] != null ? Convert.ToInt32(Session["CurrentTableId"]) : (int?)null;
+                DateTime? reservationTime = Session["CurrentReservationTime"] != null ? Convert.ToDateTime(Session["CurrentReservationTime"]) : (DateTime?)null;
 
-                DateTime? reservationTime = null;
-                if (Session["CurrentReservationTime"] != null)
-                {
-                    reservationTime = Convert.ToDateTime(Session["CurrentReservationTime"]);
-                }
+                var existingOrder = _db.Orders.FirstOrDefault(o =>
+                    o.UserId == user.UserId &&
+                    o.TableId == currentTableId &&
+                    o.Status == OrderStatus.Pending);
 
-                var order = new Order
+                if (existingOrder != null)
                 {
-                    OrderNumber = "ORD" + DateTime.Now.ToString("yyyyMMddHHmmss"),
-                    UserId = user.UserId,
-                    TableId = currentTableId,
-                    OrderDate = reservationTime ?? DateTime.Now,
-                    Status = OrderStatus.Pending,
-                    CreatedAt = DateTime.Now,
-                    Subtotal = cart.Sum(c => c.TotalPrice),
-                    TotalAmount = cart.Sum(c => c.TotalPrice)
-                };
-
-                _db.Orders.Add(order);
-                _db.SaveChanges();
-
-                foreach (var item in cart)
-                {
-                    _db.OrderItems.Add(new OrderItem
+                    foreach (var item in cart)
                     {
-                        OrderId = order.OrderId,
-                        ProductId = item.Product.ProductId,
-                        Quantity = item.Quantity,
-                        UnitPrice = item.Product.Price,
-                        TotalPrice = item.TotalPrice,
-                        CreatedAt = DateTime.Now
-                    });
+                        var existingItem = _db.OrderItems.FirstOrDefault(oi => oi.OrderId == existingOrder.OrderId && oi.ProductId == item.Product.ProductId);
+
+                        if (existingItem != null)
+                        {
+                            existingItem.Quantity += item.Quantity;
+                            existingItem.TotalPrice += item.TotalPrice;
+                        }
+                        else
+                        {
+                            _db.OrderItems.Add(new OrderItem
+                            {
+                                OrderId = existingOrder.OrderId,
+                                ProductId = item.Product.ProductId,
+                                Quantity = item.Quantity,
+                                UnitPrice = item.Product.Price,
+                                TotalPrice = item.TotalPrice,
+                                CreatedAt = DateTime.Now
+                            });
+                        }
+                    }
+
+                    existingOrder.Subtotal += cart.Sum(c => c.TotalPrice);
+                    existingOrder.TotalAmount += cart.Sum(c => c.TotalPrice);
                 }
+                else
+                {
+                    var order = new Order
+                    {
+                        OrderNumber = "ORD" + DateTime.Now.ToString("yyyyMMddHHmmss"),
+                        UserId = user.UserId,
+                        TableId = currentTableId,
+                        OrderDate = reservationTime ?? DateTime.Now,
+                        Status = OrderStatus.Pending,
+                        CreatedAt = DateTime.Now,
+                        Subtotal = cart.Sum(c => c.TotalPrice),
+                        TotalAmount = cart.Sum(c => c.TotalPrice)
+                    };
+
+                    _db.Orders.Add(order);
+                    _db.SaveChanges();
+
+                    foreach (var item in cart)
+                    {
+                        _db.OrderItems.Add(new OrderItem
+                        {
+                            OrderId = order.OrderId,
+                            ProductId = item.Product.ProductId,
+                            Quantity = item.Quantity,
+                            UnitPrice = item.Product.Price,
+                            TotalPrice = item.TotalPrice,
+                            CreatedAt = DateTime.Now
+                        });
+                    }
+                }
+
                 _db.SaveChanges();
 
                 Session["Cart"] = null;
-                Session["CurrentTableId"] = null;
-                Session["CurrentTableNumber"] = null;
-                Session["CurrentReservationTime"] = null;
 
                 var hubContext = GlobalHost.ConnectionManager.GetHubContext<RestaurantHub>();
                 hubContext.Clients.All.updateAdminData();
@@ -526,31 +537,16 @@ namespace RestaurantManagementSystem.Controllers
 
         public ActionResult History()
         {
-            if (!Request.IsAuthenticated)
-            {
-                return View(new HistoryViewModel { Reservations = new List<Reservation>(), Orders = new List<Order>() });
-            }
+            if (!Request.IsAuthenticated) return View(new HistoryViewModel { Reservations = new List<Reservation>(), Orders = new List<Order>() });
 
             string userEmail = User.Identity.Name;
             var user = _db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
-
             var viewModel = new HistoryViewModel();
 
             if (user != null)
             {
-                viewModel.Reservations = _db.Reservations
-                                            .Include(r => r.Table)
-                                            .Where(r => r.UserId == user.UserId)
-                                            .OrderByDescending(r => r.ReservationDate)
-                                            .ToList();
-
-                viewModel.Orders = _db.Orders
-                                      .Include(o => o.Table)
-                                      .Include(o => o.OrderItems)
-                                      .Include(o => o.OrderItems.Select(od => od.Product))
-                                      .Where(o => o.UserId == user.UserId)
-                                      .OrderByDescending(o => o.OrderDate)
-                                      .ToList();
+                viewModel.Reservations = _db.Reservations.Include(r => r.Table).Where(r => r.UserId == user.UserId).OrderByDescending(r => r.ReservationDate).ToList();
+                viewModel.Orders = _db.Orders.Include(o => o.Table).Include(o => o.OrderItems).Include(o => o.OrderItems.Select(od => od.Product)).Where(o => o.UserId == user.UserId).OrderByDescending(o => o.OrderDate).ToList();
             }
 
             return View(viewModel);
@@ -577,15 +573,11 @@ namespace RestaurantManagementSystem.Controllers
                     _db.SaveChanges();
                     var hubContext = GlobalHost.ConnectionManager.GetHubContext<RestaurantHub>();
                     hubContext.Clients.All.updateAdminData();
-
-                    return Json(new { success = true, message = "Đã gửi thông báo nhắc nhở đến Quản lý nhà hàng!" });
+                    return Json(new { success = true, message = "Đã gửi thông báo!" });
                 }
-                return Json(new { success = false, message = "Không tìm thấy đơn hoặc đơn đã được xử lý!" });
+                return Json(new { success = false, message = "Lỗi!" });
             }
-            catch (Exception ex)
-            {
-                return Json(new { success = false, message = ex.Message });
-            }
+            catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
         }
 
         protected override void Dispose(bool disposing)

@@ -1,5 +1,5 @@
 ﻿using RestaurantManagementSystem.Models.Entities;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 using System.Collections.Generic;
 
 namespace RestaurantManagementSystem.Models.ViewModels

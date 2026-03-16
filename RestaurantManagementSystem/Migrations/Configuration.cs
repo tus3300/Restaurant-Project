@@ -2,7 +2,7 @@
 {
     using RestaurantManagementSystem.Models;
     using RestaurantManagementSystem.Models.Entities;
-    using RestaurantManagementSystem.Models.Enums;
+    using RestaurantManagementSystem.Models;
     using System;
     using System.Collections.Generic;
     using System.Data.Entity;
@@ -200,7 +200,12 @@
 
                     if (order.Status == OrderStatus.Completed)
                     {
-                        order.Billing = new Billing
+                        if (order.Billings == null)
+                        {
+                            order.Billings = new List<Billing>();
+                        }
+
+                        order.Billings.Add(new Billing
                         {
                             InvoiceNumber = "INV" + orderDate.ToString("yyyyMMddHHmmss") + i,
                             TotalAmount = totalOrderAmount,
@@ -208,7 +213,7 @@
                             PaymentMethod = random.Next(0, 2) == 0 ? "Tiền mặt" : "Chuyển khoản",
                             PaymentDate = orderDate.AddMinutes(45),
                             CreatedAt = orderDate
-                        };
+                        });
                     }
 
                     context.Orders.Add(order);

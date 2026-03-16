@@ -99,3 +99,4 @@ C:\work\Asp.NET\DATN\RestaurantManagementSystem\RestaurantManagementSystem\obj\D
 C:\work\Asp.NET\DATN\RestaurantManagementSystem\RestaurantManagementSystem\obj\Debug\Restaura.BF770190.Up2Date
 C:\work\Asp.NET\DATN\RestaurantManagementSystem\RestaurantManagementSystem\obj\Debug\RestaurantManagementSystem.dll
 C:\work\Asp.NET\DATN\RestaurantManagementSystem\RestaurantManagementSystem\obj\Debug\RestaurantManagementSystem.pdb
+C:\work\Asp.NET\DATN\RestaurantManagementSystem\RestaurantManagementSystem\obj\Debug\RestaurantManagementSystem.Migrations.RecreateBillingTable.resources

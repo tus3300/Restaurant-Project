@@ -1,4 +1,4 @@
-﻿namespace RestaurantManagementSystem.Models.Enums
+﻿namespace RestaurantManagementSystem.Models
 {
     public enum UserRole
     {

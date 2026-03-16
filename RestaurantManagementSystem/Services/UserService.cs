@@ -1,11 +1,11 @@
 ﻿using System;
-using System.Collections.Generic; 
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 using RestaurantManagementSystem.Models.Entities;
 using RestaurantManagementSystem.Models.ViewModels;
 using RestaurantManagementSystem.Repositories;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 
 namespace RestaurantManagementSystem.Services
 {
@@ -40,7 +40,7 @@ namespace RestaurantManagementSystem.Services
                 Email = model.Email,
                 PhoneNumber = model.PhoneNumber,
                 PasswordHash = HashPassword(model.Password),
-                Role = UserRole.User, 
+                Role = UserRole.User,
                 IsEmailVerified = false
             };
 
@@ -62,11 +62,24 @@ namespace RestaurantManagementSystem.Services
             return _userRepo.GetByEmail(email);
         }
 
+        public bool VerifyUserEmail(string email)
+        {
+            var user = _userRepo.GetByEmail(email);
+            if (user != null && !user.IsEmailVerified)
+            {
+                user.IsEmailVerified = true;
+
+                _userRepo.Update(user);
+                return true;
+            }
+            return false;
+        }
+
         private string HashPassword(string password)
         {
             using (MD5 md5 = MD5.Create())
             {
-                byte[] inputBytes = Encoding.ASCII.GetBytes(password);
+                byte[] inputBytes = Encoding.UTF8.GetBytes(password);
                 byte[] hashBytes = md5.ComputeHash(inputBytes);
                 StringBuilder sb = new StringBuilder();
                 for (int i = 0; i < hashBytes.Length; i++)

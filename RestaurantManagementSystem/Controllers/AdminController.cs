@@ -6,7 +6,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Web.Mvc;
 using RestaurantManagementSystem.Filters;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 
 namespace RestaurantManagementSystem.Controllers
 {

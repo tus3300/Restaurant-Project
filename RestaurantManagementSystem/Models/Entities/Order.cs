@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using RestaurantManagementSystem.Models.Enums;
+using RestaurantManagementSystem.Models;
 
 namespace RestaurantManagementSystem.Models.Entities
 {
@@ -10,7 +10,6 @@ namespace RestaurantManagementSystem.Models.Entities
     {
         public Order()
         {
-            // Sửa tên thành OrderItems
             OrderItems = new HashSet<OrderItem>();
         }
 
@@ -41,7 +40,7 @@ namespace RestaurantManagementSystem.Models.Entities
         public DateTime OrderDate { get; set; }
         public DateTime CreatedAt { get; set; }
 
-        public virtual Billing Billing { get; set; }
+        public virtual System.Collections.Generic.ICollection<Billing> Billings { get; set; }
 
         public virtual ICollection<OrderItem> OrderItems { get; set; }
     }

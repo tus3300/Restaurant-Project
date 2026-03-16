@@ -1,0 +1,50 @@
+﻿@{
+    ViewBag.Title = "Xác thực tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml"; 
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="container text-center mt-5">
+    <h2>Đang xử lý xác thực...</h2>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var status = '@ViewBag.Status';
+
+        if (status === 'Success') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Xác thực thành công!',
+                text: 'Đang điều hướng vào trang đăng nhập...',
+                timer: 3000, 
+                timerProgressBar: true,
+                showConfirmButton: false,
+                allowOutsideClick: false
+            }).then(function () {
+                window.location.href = '@Url.Action("Login", "Account")';
+            });
+        }
+        else if (status === 'AlreadyVerified') {
+            Swal.fire({
+                icon: 'info',
+                title: 'Đã xác thực!',
+                text: 'Tài khoản này đã được xác thực từ trước.',
+                confirmButtonText: 'Đến trang đăng nhập'
+            }).then(function () {
+                window.location.href = '@Url.Action("Login", "Account")';
+            });
+        }
+        else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Lỗi xác thực',
+                text: 'Đường dẫn xác thực không hợp lệ hoặc đã bị thay đổi.',
+                confirmButtonText: 'Về trang chủ'
+            }).then(function () {
+                window.location.href = '@Url.Action("Index", "Home")';
+            });
+        }
+    });
+</script>

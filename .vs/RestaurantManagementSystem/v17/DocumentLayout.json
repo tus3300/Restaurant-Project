@@ -3,11 +3,147 @@
   "WorkspaceRootPath": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\hubs\\restauranthub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\error.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\views\\home\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\historyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\historyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_frontendlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_frontendlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\home\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\billingmanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\billingmanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\ordermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\ordermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\tables\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\tables\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\enums\\appenums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\enums\\appenums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\tablescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\tablescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\scripts\\jquery-3.7.1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\scripts\\jquery-3.7.1.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\scripts\\jquery-3.7.1.intellisense.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\scripts\\jquery-3.7.1.intellisense.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\account\\verifyemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\account\\verifyemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\content\\bootstrap-reboot.min.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\content\\bootstrap-reboot.min.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\migrations\\202602271053565_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\migrations\\202602271053565_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\hubs\\restauranthub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\hubs\\restauranthub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\signalruseridprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\signalruseridprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\signalruseridprovider.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -15,28 +151,12 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\startup.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\billingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\billingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\reservationscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\tablescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\tablescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -47,35 +167,11 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\categoriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_frontendlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_frontendlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\views\\home\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\history.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\entities\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\entities\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|c:\\work\\asp.net\\datn\\restaurantmanagementsystem\\restaurantmanagementsystem\\content\\bootstrap-reboot.min.css.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\content\\bootstrap-reboot.min.css.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\content\\bootstrap-reboot.min.css.map||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
@@ -91,28 +187,12 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\enums\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\enums\\userrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\home\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\order.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\historyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\historyviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\homeviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\repositories\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -139,20 +219,8 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\entities\\reservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\migrations\\202602271053565_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\migrations\\202602271053565_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\migrations\\202603011628016_updatedbschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\migrations\\202603011628016_updatedbschema.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\bookingviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\registerviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -167,32 +235,8 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\billings\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\filters\\adminauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\filters\\adminauthorizeattribute.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\billingmanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\billingmanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\reservations\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\products\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\enums\\appenums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\enums\\appenums.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\ordermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\ordermanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\reservationmanagementviewmodel.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -203,20 +247,12 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\services\\reservationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\services\\reservationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\tables\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\tables\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\viewmodels\\tablemanagementviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -239,10 +275,6 @@
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\viewmodels\\dashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -253,10 +285,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\services\\orderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\services\\categoryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -277,10 +305,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\models\\entities\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\global.asax.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\models\\entities\\useraddress.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -305,10 +329,6 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\Temp\\RestaurantManagementSystem\\Controllers\\AccountController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
-      "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\readme.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\restaurantmanagementsystem\\helpers\\imageuploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{740E35DF-C4F1-4FC7-B7F6-3154E6194268}|RestaurantManagementSystem\\RestaurantManagementSystem.csproj|solutionrelative:restaurantmanagementsystem\\helpers\\imageuploadhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
@@ -320,7 +340,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 14,
+          "SelectedChildIndex": 15,
           "Children": [
             {
               "$type": "Bookmark",
@@ -356,41 +376,106 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "SignalRUserIdProvider.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\SignalRUserIdProvider.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\SignalRUserIdProvider.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\SignalRUserIdProvider.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\SignalRUserIdProvider.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAJAAAAAAAAAA==",
+              "DocumentIndex": 3,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAG0AAAAAAAAAAAAwwIYAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-11T12:12:35.77Z",
+              "WhenOpened": "2026-03-06T14:53:57.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAAAJIAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-27T07:37:08.951Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAAkAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-31T08:52:15.253Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "BillingsController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\BillingsController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\BillingsController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\BillingsController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\BillingsController.cs",
-              "ViewState": "AgIAAN0AAAAAAAAAAADwv/QAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T13:37:20.929Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
               "Title": "OrdersController.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\OrdersController.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\OrdersController.cs",
               "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\OrdersController.cs",
               "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\OrdersController.cs",
-              "ViewState": "AgIAAEwAAAAAAAAAAADwv2MAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAwwOIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-06T14:55:14.815Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Web.config",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Web.config",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Web.config",
+              "RelativeToolTip": "RestaurantManagementSystem\\Web.config",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAqwFsAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-01-26T18:28:44.423Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
+              "ViewState": "AgIAAGcBAAAAAAAAAAAqwIIBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-04T12:50:56.855Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAEQBAAAAAAAAAAAiwFEBAABpAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T15:05:44.184Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
+              "ViewState": "AgIAAGgBAAAAAAAAAAAqwIEBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-04T16:10:54.673Z",
               "EditorCaption": ""
             },
             {
@@ -401,297 +486,40 @@
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\ReservationsController.cs",
               "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\ReservationsController.cs",
               "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\ReservationsController.cs",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAwwB8AAAB6AAAAAAAAAA==",
+              "ViewState": "AgIAAIcAAAAAAAAAAAAAAJ8AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-27T13:04:25.55Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "TablesController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\TablesController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\TablesController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\TablesController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\TablesController.cs",
-              "ViewState": "AgIAAGcAAAAAAAAAAAAwwH4AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-06T14:55:39.568Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\AdminController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\AdminController.cs",
-              "ViewState": "AgIAAHAAAAAAAAAAAAAwwIcAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-06T14:53:57.115Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "RestaurantHub.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAADwvw0AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-11T11:00:00.785Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Startup.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Startup.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Startup.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Startup.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Startup.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-11T10:59:06.187Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Web.config",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Web.config",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Web.config",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Web.config",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Web.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAQAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-02-01T20:15:56.293Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ProductsController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\ProductsController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\ProductsController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\ProductsController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\ProductsController.cs",
-              "ViewState": "AgIAAI0AAAAAAAAAAAAswKMAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T13:03:01.585Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "CategoriesController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAswCUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T11:29:28.307Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAAD0AAAAAAAAAAAAwwFQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T12:44:12.725Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 12,
-              "Title": "_AdminLayout.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\_AdminLayout.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHQAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-27T07:37:08.951Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 13,
               "Title": "_FrontendLayout.cshtml",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_FrontendLayout.cshtml",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\_FrontendLayout.cshtml",
               "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_FrontendLayout.cshtml",
               "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\_FrontendLayout.cshtml",
-              "ViewState": "AgIAAHUAAAAAAAAAAAAAAIYAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAHAAAAB2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-03-07T15:06:42.022Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIgAAAA5AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-07T15:05:44.184Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "Web.config",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Web.config",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Web.config",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Web.config",
-              "RelativeToolTip": "RestaurantManagementSystem\\Web.config",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEAAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
-              "WhenOpened": "2026-01-26T18:28:44.423Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAkwBwAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T07:26:31.791Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "History.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\History.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\History.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\History.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\History.cshtml",
-              "ViewState": "AgIAAO0AAAAAAAAAAAAqwPMAAAAdAAAAAAAAAA==",
+              "DocumentIndex": 9,
+              "Title": "Error.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\Error.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\Error.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\Error.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\Error.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-07T16:46:43.337Z",
+              "WhenOpened": "2026-03-16T15:21:41.472Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "RouteConfig.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
-              "ViewState": "AgIAABcAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T19:55:00.98Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "FilterConfig.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T19:55:09.836Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "bootstrap-reboot.min.css.map",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
-              "RelativeToolTip": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
-              "WhenOpened": "2026-03-11T09:15:11.977Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "BundleConfig.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T19:55:14.159Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Booking.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
-              "ViewState": "AgIAAJsAAAAAAAAAAAAAAJwAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-07T17:03:48.169Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "UserRole.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T09:23:07.126Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "Order.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHEAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-07T16:34:32.186Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAGAAAAAAAAAAAAAqwG8AAABjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-01T11:15:30.668Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 11,
               "Title": "HistoryViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\HistoryViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\HistoryViewModel.cs",
@@ -699,11 +527,102 @@
               "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\HistoryViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-08T16:30:21.784Z"
+              "WhenOpened": "2026-03-08T16:30:21.784Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 10,
+              "Title": "History.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\History.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\History.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\History.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\History.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-07T16:46:43.337Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Order.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Order.cshtml",
+              "ViewState": "AgIAANkAAAAAAAAAAAAqwOkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-07T16:34:32.186Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Booking.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Booking.cshtml",
+              "ViewState": "AgIAAKUAAAAAAAAAAAAAAN4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-07T17:03:48.169Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
+              "ViewState": "AgIAAH4AAAAAAAAAAAAAAIYAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-04T11:23:16.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "BillingManagementViewModel.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T12:32:28.554Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "OrderManagementViewModel.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-04T16:06:55.864Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "BookingViewModel.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T15:38:09.288Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
               "Title": "HomeViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\HomeViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\HomeViewModel.cs",
@@ -715,235 +634,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
-              "Title": "OrderRepository.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\OrderRepository.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\OrderRepository.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\OrderRepository.cs*",
-              "RelativeToolTip": "RestaurantManagementSystem\\Repositories\\OrderRepository.cs*",
-              "ViewState": "AgIAABMAAAAAAAAAAADwvyoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T14:23:38.421Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "Configuration.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\Configuration.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\Configuration.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\Configuration.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\Configuration.cs",
-              "ViewState": "AgIAAKwAAAAAAAAAAADgv7gAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T19:06:43.974Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "OrderItem.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAA3wAQAAAA0AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T07:25:47.203Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "Order.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Order.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Order.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Order.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Order.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAAA/wCsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T07:25:34.505Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 32,
-              "Title": "Billing.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBEAAAAvAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T07:24:29.268Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 33,
-              "Title": "Reservation.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
-              "ViewState": "AgIAABkAAAAAAAAAAADwvx8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T09:28:20.352Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 34,
-              "Title": "202602271053565_InitialCreate.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
-              "ViewState": "AgIAALQAAAAAAAAAAADwv8sAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-07T18:11:07.585Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 36,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Orders\\Index.cshtml",
-              "ViewState": "AgIAABAAAAAAAAAAAAAuwB0AAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-04T16:10:54.673Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 37,
-              "Title": "BookingViewModel.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\BookingViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-07T15:38:09.288Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 35,
-              "Title": "202603011628016_UpdateDbSchema.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T07:33:48.045Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 38,
-              "Title": "RegisterViewModel.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAUwB0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T12:50:46.852Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 39,
-              "Title": "IUserRepository.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-07T16:11:27.317Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 40,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
-              "ViewState": "AgIAAGABAAAAAAAAAAAqwHkBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-06T12:36:21.107Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 41,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAAALQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-31T08:52:15.253Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 42,
-              "Title": "AdminAuthorizeAttribute.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAADwvxwAAABBAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-06T14:51:53.143Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 45,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
-              "ViewState": "AgIAAMABAAAAAAAAAAAqwNkBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-02T09:41:21.862Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 48,
-              "Title": "ReservationManagementViewModel.cs.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-04T12:27:59.359Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 44,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Reservations\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABTAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-04T12:50:56.855Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 43,
-              "Title": "BillingManagementViewModel.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\BillingManagementViewModel.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAxwAoAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-06T12:32:28.554Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 20,
               "Title": "AppEnums.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Enums\\AppEnums.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Enums\\AppEnums.cs",
@@ -955,31 +646,475 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 21,
+              "Title": "TablesController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\TablesController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\TablesController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\TablesController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\TablesController.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAwwHgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T14:55:39.568Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAIoAAAAAAAAAAAAwwJcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T12:44:12.725Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Account\\Login.cshtml",
               "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Login.cshtml",
               "RelativeToolTip": "RestaurantManagementSystem\\Views\\Account\\Login.cshtml",
-              "ViewState": "AgIAADwAAAAAAAAAAAAAAEwAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAuwFMAAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-02-27T07:38:07.915Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
-              "Title": "OrderManagementViewModel.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\OrderManagementViewModel.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "DocumentIndex": 29,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Products\\Index.cshtml",
+              "ViewState": "AgIAAMABAAAAAAAAAAAqwNkBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-02T09:41:21.862Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\UserService.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\UserService.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Services\\UserService.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAA4wFEAAABDAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-04T16:06:55.864Z"
+              "WhenOpened": "2026-02-27T14:49:36.796Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "jquery-3.7.1.intellisense.js",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Scripts\\jquery-3.7.1.intellisense.js",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Scripts\\jquery-3.7.1.intellisense.js",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Scripts\\jquery-3.7.1.intellisense.js",
+              "RelativeToolTip": "RestaurantManagementSystem\\Scripts\\jquery-3.7.1.intellisense.js",
+              "ViewState": "AgIAAO4HAAAAAAAAAAAiwPsHAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-03-15T11:00:56.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "jquery-3.7.1.js",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Scripts\\jquery-3.7.1.js",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Scripts\\jquery-3.7.1.js",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Scripts\\jquery-3.7.1.js",
+              "RelativeToolTip": "RestaurantManagementSystem\\Scripts\\jquery-3.7.1.js",
+              "ViewState": "AgIAABoIAAAAAAAAAAAAACAIAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-03-15T11:01:38.54Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "RestaurantHub.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Hubs\\RestaurantHub.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAADwvw0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T11:00:00.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAuwFMAAAA5AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-01T15:25:29.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\README.md",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\README.md",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\README.md",
+              "RelativeToolTip": "RestaurantManagementSystem\\README.md",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAAAGgAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-01-26T19:54:06.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "VerifyEmail.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\VerifyEmail.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Account\\VerifyEmail.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\VerifyEmail.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Account\\VerifyEmail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-15T10:18:50.15Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "bootstrap-reboot.min.css",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css",
+              "RelativeToolTip": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-03-15T09:36:37.208Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "202602271053565_InitialCreate.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\202602271053565_InitialCreate.cs",
+              "ViewState": "AgIAALQAAAAAAAAAAADwv8sAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T18:11:07.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "Global.asax.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Global.asax.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Global.asax.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Global.asax.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Global.asax.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:54:29.766Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "BillingsController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\BillingsController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\BillingsController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\BillingsController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\BillingsController.cs",
+              "ViewState": "AgIAAN0AAAAAAAAAAADwv/QAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T13:37:20.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "SignalRUserIdProvider.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\SignalRUserIdProvider.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\SignalRUserIdProvider.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\SignalRUserIdProvider.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\SignalRUserIdProvider.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T12:12:35.77Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Startup.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Startup.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Startup.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Startup.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Startup.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-11T10:59:06.187Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Web.config",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Web.config",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Web.config",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-02-01T20:15:56.293Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\ProductsController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAswKMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T13:03:01.585Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "CategoriesController.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Controllers\\CategoriesController.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAswCUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T11:29:28.307Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\ApplicationDbContext.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAkwBwAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T07:26:31.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "RouteConfig.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\RouteConfig.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:55:00.98Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "FilterConfig.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\FilterConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:55:09.836Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "bootstrap-reboot.min.css.map",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
+              "RelativeToolTip": "RestaurantManagementSystem\\Content\\bootstrap-reboot.min.css.map",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-11T09:15:11.977Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "BundleConfig.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\App_Start\\BundleConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:55:14.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "UserRole.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Enums\\UserRole.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T09:23:07.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAqwG8AAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-01T11:15:30.668Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "OrderRepository.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\OrderRepository.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\OrderRepository.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\OrderRepository.cs*",
+              "RelativeToolTip": "RestaurantManagementSystem\\Repositories\\OrderRepository.cs*",
+              "ViewState": "AgIAABMAAAAAAAAAAADwvyoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T14:23:38.421Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 49,
+              "Title": "Configuration.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\Configuration.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\Configuration.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\Configuration.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\Configuration.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAADgv7gAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T19:06:43.974Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "OrderItem.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\OrderItem.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA3wAQAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T07:25:47.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Order.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Order.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Order.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Order.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAA/wCsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T07:25:34.505Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "Billing.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Billing.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBEAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T07:24:29.268Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "Reservation.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\Entities\\Reservation.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAADwvx8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T09:28:20.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "202603011628016_UpdateDbSchema.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Migrations\\202603011628016_UpdateDbSchema.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T07:33:48.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "RegisterViewModel.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\RegisterViewModel.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAUwB0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T12:50:46.852Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Repositories\\IUserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-07T16:11:27.317Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
+              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Billings\\Index.cshtml",
+              "ViewState": "AgIAAGABAAAAAAAAAAAqwHkBAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-06T12:36:21.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 58,
+              "Title": "AdminAuthorizeAttribute.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Filters\\AdminAuthorizeAttribute.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvxwAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-06T14:51:53.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 59,
+              "Title": "ReservationManagementViewModel.cs.cs",
+              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
+              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
+              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
+              "RelativeToolTip": "RestaurantManagementSystem\\Models\\ViewModels\\ReservationManagementViewModel.cs.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAAABIAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-04T12:27:59.359Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 60,
               "Title": "Dashboard.cshtml",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Admin\\Dashboard.cshtml",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Admin\\Dashboard.cshtml",
@@ -991,7 +1126,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 61,
               "Title": "_ViewStart.cshtml",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\_ViewStart.cshtml",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\_ViewStart.cshtml",
@@ -1003,7 +1138,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 62,
               "Title": "ReservationService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\ReservationService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\ReservationService.cs",
@@ -1015,7 +1150,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 63,
               "Title": "TableManagementViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\TableManagementViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\TableManagementViewModel.cs",
@@ -1027,19 +1162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Tables\\Index.cshtml",
-              "ViewState": "AgIAACMBAAAAAAAAAAAqwDwBAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-04T11:23:16.193Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 75,
+              "DocumentIndex": 81,
               "Title": "AccountController.cs",
               "DocumentMoniker": "D:\\Temp\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
               "ToolTip": "D:\\Temp\\RestaurantManagementSystem\\Controllers\\AccountController.cs",
@@ -1049,7 +1172,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 78,
               "Title": "Index.cshtml",
               "DocumentMoniker": "D:\\Temp\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
               "ToolTip": "D:\\Temp\\RestaurantManagementSystem\\Views\\Home\\Index.cshtml",
@@ -1059,7 +1182,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 64,
               "Title": "ProductCategoryViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\ProductCategoryViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\ProductCategoryViewModel.cs",
@@ -1071,7 +1194,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 67,
               "Title": "DashboardViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\DashboardViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\DashboardViewModel.cs",
@@ -1083,7 +1206,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 66,
               "Title": "ApplicationUser.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\ApplicationUser.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\ApplicationUser.cs",
@@ -1095,7 +1218,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 65,
               "Title": "LoginViewModel.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\ViewModels\\LoginViewModel.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\ViewModels\\LoginViewModel.cs",
@@ -1107,19 +1230,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
-              "Title": "Register.cshtml",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
-              "RelativeToolTip": "RestaurantManagementSystem\\Views\\Account\\Register.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFMAAAByAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-03-01T15:25:29.255Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 68,
               "Title": "UserRepository.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\UserRepository.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\UserRepository.cs",
@@ -1131,7 +1242,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 69,
               "Title": "BillingService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\BillingService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\BillingService.cs",
@@ -1143,7 +1254,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 70,
               "Title": "OrderService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\OrderService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\OrderService.cs",
@@ -1155,19 +1266,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
-              "Title": "UserService.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\UserService.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\UserService.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\UserService.cs*",
-              "RelativeToolTip": "RestaurantManagementSystem\\Services\\UserService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T14:49:36.796Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 71,
               "Title": "CategoryService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\CategoryService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\CategoryService.cs",
@@ -1179,7 +1278,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 72,
               "Title": "TableService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\TableService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\TableService.cs",
@@ -1191,7 +1290,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 73,
               "Title": "ProductService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Services\\ProductService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Services\\ProductService.cs",
@@ -1203,7 +1302,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 74,
               "Title": "ProductRepository.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Repositories\\ProductRepository.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Repositories\\ProductRepository.cs",
@@ -1215,7 +1314,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 75,
               "Title": "Category.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Category.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Category.cs",
@@ -1227,19 +1326,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
-              "Title": "Global.asax.cs",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Global.asax.cs",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\Global.asax.cs",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Global.asax.cs",
-              "RelativeToolTip": "RestaurantManagementSystem\\Global.asax.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAZAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-26T19:54:29.766Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 76,
               "Title": "UserAddress.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\UserAddress.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\UserAddress.cs",
@@ -1251,7 +1338,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 77,
               "Title": "Product.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Models\\Entities\\Product.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Models\\Entities\\Product.cs",
@@ -1263,7 +1350,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 79,
               "Title": "EmailService.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Helpers\\EmailService.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Helpers\\EmailService.cs",
@@ -1275,7 +1362,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 74,
+              "DocumentIndex": 80,
               "Title": "DateTimeHelper.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Helpers\\DateTimeHelper.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Helpers\\DateTimeHelper.cs",
@@ -1287,19 +1374,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 76,
-              "Title": "README.md",
-              "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\README.md",
-              "RelativeDocumentMoniker": "RestaurantManagementSystem\\README.md",
-              "ToolTip": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\README.md",
-              "RelativeToolTip": "RestaurantManagementSystem\\README.md",
-              "ViewState": "AgIAAGYAAAAAAAAAAAAcwMUAAABtAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
-              "WhenOpened": "2026-01-26T19:54:06.401Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 77,
+              "DocumentIndex": 82,
               "Title": "ImageUploadHelper.cs",
               "DocumentMoniker": "C:\\work\\Asp.NET\\DATN\\RestaurantManagementSystem\\RestaurantManagementSystem\\Helpers\\ImageUploadHelper.cs",
               "RelativeDocumentMoniker": "RestaurantManagementSystem\\Helpers\\ImageUploadHelper.cs",
