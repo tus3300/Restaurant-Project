@@ -6,6 +6,7 @@
     ViewBag.ActiveMenu = "Orders";
 }
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <div class="w-full bg-[#f9fafb] min-h-screen pb-10">
@@ -133,7 +134,11 @@
                                 string customerName = o.User != null ? (o.User.FullName ?? o.User.Email) : "Khách vô danh";
                                 string tableName = o.Table != null ? o.Table.TableNumber : "Mang đi";
 
-                                <tr class="border-b border-gray-100 hover:bg-gray-50 transition-colors order-row"
+                                // CƠ CHẾ ĐÁNH DẤU TRỰC QUAN (HIGHLIGHT) CHO ĐƠN HÀNG MỚI
+                                bool isPending = o.Status == RestaurantManagementSystem.Models.OrderStatus.Pending;
+                                string highlightClass = isPending ? "bg-amber-50/60 border-l-4 border-l-amber-500 shadow-sm" : "border-b border-gray-100 hover:bg-gray-50";
+
+                                <tr class="transition-colors order-row @highlightClass"
                                     data-code="@o.OrderNumber.ToLower()"
                                     data-table="@tableName.ToLower()"
                                     data-status="@((int)o.Status)">
@@ -181,7 +186,7 @@
 
                                     <td class="px-6 py-3 text-right">
                                         @Html.AntiForgeryToken()
-                                        <div class="flex items-center justify-end gap-2">
+                                        <div class="flex items-center justify-end gap-2 relative dropdown-container">
 
                                             @if (o.Status != RestaurantManagementSystem.Models.OrderStatus.Completed && o.Status != RestaurantManagementSystem.Models.OrderStatus.Cancelled)
                                             {
@@ -190,37 +195,35 @@
                                                 </button>
                                             }
 
-                                            <div class="relative inline-block text-left dropdown-container">
-                                                <button onclick="toggleDropdown(event, this)" class="h-8 w-8 rounded-md text-gray-500 hover:bg-gray-100 hover:text-[#e85d2a] flex items-center justify-center transition-colors">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
-                                                </button>
+                                            <button onclick="toggleDropdown(event, this)" class="h-8 w-8 rounded-md text-gray-500 hover:bg-gray-100 hover:text-[#e85d2a] flex items-center justify-center transition-colors">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                            </button>
 
-                                                <div class="dropdown-menu hidden absolute right-0 top-10 z-50 w-48 rounded-md bg-white shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none">
-                                                    <div class="py-1 text-left">
-                                                        <div class="px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Cập nhật quy trình Bếp</div>
+                                            <div class="dropdown-menu hidden absolute right-0 top-10 z-50 w-48 rounded-md bg-white shadow-xl ring-1 ring-black ring-opacity-5 focus:outline-none">
+                                                <div class="py-1 text-left">
+                                                    <div class="px-4 py-2 text-[10px] font-bold text-gray-400 uppercase tracking-wider">Cập nhật quy trình Bếp</div>
 
-                                                        @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Pending)
-                                                        {
-                                                            <button onclick="updateStatus(@o.OrderId, 1)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors">✅ Xác nhận đơn</button>
-                                                        }
-                                                        @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Pending || o.Status == RestaurantManagementSystem.Models.OrderStatus.Confirmed)
-                                                        {
-                                                            <button onclick="updateStatus(@o.OrderId, 2)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-orange-600 transition-colors">👨‍🍳 Đang chế biến</button>
-                                                        }
-                                                        @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Preparing)
-                                                        {
-                                                            <button onclick="updateStatus(@o.OrderId, 3)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-purple-600 transition-colors">🍽 Đã phục vụ</button>
-                                                        }
+                                                    @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Pending)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 1)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-blue-600 transition-colors">✅ Xác nhận đơn</button>
+                                                    }
+                                                    @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Pending || o.Status == RestaurantManagementSystem.Models.OrderStatus.Confirmed)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 2)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-orange-600 transition-colors">👨‍🍳 Đang chế biến</button>
+                                                    }
+                                                    @if (o.Status == RestaurantManagementSystem.Models.OrderStatus.Preparing)
+                                                    {
+                                                        <button onclick="updateStatus(@o.OrderId, 3)" class="w-full text-left text-gray-700 block px-4 py-2.5 text-sm hover:bg-gray-50 hover:text-purple-600 transition-colors">🍽 Đã phục vụ</button>
+                                                    }
 
-                                                        @if (o.Status != RestaurantManagementSystem.Models.OrderStatus.Completed && o.Status != RestaurantManagementSystem.Models.OrderStatus.Cancelled)
-                                                        {
-                                                            <div class="border-t border-gray-100 my-1"></div>
-                                                            <button onclick="updateStatus(@o.OrderId, 5)" class="w-full text-left text-red-500 block px-4 py-2.5 text-sm hover:bg-red-50 transition-colors font-medium">Hủy đơn hàng</button>
-                                                        }
-
+                                                    @if (o.Status != RestaurantManagementSystem.Models.OrderStatus.Completed && o.Status != RestaurantManagementSystem.Models.OrderStatus.Cancelled)
+                                                    {
                                                         <div class="border-t border-gray-100 my-1"></div>
-                                                        <button onclick="deleteOrder(@o.OrderId)" class="w-full text-left text-gray-400 block px-4 py-2 text-sm hover:bg-gray-100 transition-colors">Xóa vĩnh viễn</button>
-                                                    </div>
+                                                        <button onclick="updateStatus(@o.OrderId, 5)" class="w-full text-left text-red-500 block px-4 py-2.5 text-sm hover:bg-red-50 transition-colors font-medium">Hủy đơn hàng</button>
+                                                    }
+
+                                                    <div class="border-t border-gray-100 my-1"></div>
+                                                    <button onclick="deleteOrder(@o.OrderId)" class="w-full text-left text-gray-400 block px-4 py-2 text-sm hover:bg-gray-100 transition-colors">Xóa vĩnh viễn</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -243,7 +246,68 @@
     </div>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+<script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+<script src="~/signalr/hubs"></script>
+
 <script>
+    // --- LÕI LẮNG NGHE TÍN HIỆU REAL-TIME & CẬP NHẬT GIAO DIỆN CHỦ ĐỘNG ---
+    function refreshSidebarBadges() {
+        $.ajax({
+            url: '@Url.Action("GetPendingAlerts", "Orders")',
+            type: 'GET',
+            success: function (data) {
+                if (data.success) {
+                    // Cập nhật số đỏ trên Sidebar (Yêu cầu id sidebar-order-badge nằm trong _AdminLayout)
+                    let orderBadge = document.getElementById('sidebar-order-badge');
+                    if (orderBadge) {
+                        if (data.orders > 0) {
+                            orderBadge.innerText = data.orders;
+                            orderBadge.style.display = 'inline-block';
+                        } else {
+                            orderBadge.style.display = 'none';
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    $(function () {
+        toastr.options = {
+            "positionClass": "toast-top-right",
+            "timeOut": "5000",
+            "progressBar": true
+        };
+        const alertSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3');
+
+        // Quét số lượng khi tải trang
+        refreshSidebarBadges();
+
+        if ($.connection && $.connection.restaurantHub) {
+            var hub = $.connection.restaurantHub;
+
+            hub.client.updateAdminData = function () {
+                // Reo chuông và hiển thị Popup
+                alertSound.play().catch(e => console.log("Trình duyệt chặn autoplay âm thanh."));
+                toastr.warning('🔔 CÓ ĐƠN HÀNG MỚI ĐANG CHỜ XÁC NHẬN!', 'GỌI MÓN');
+
+                // Cập nhật Sidebar ngay lập tức
+                refreshSidebarBadges();
+
+                // F5 lại trang lưới quản lý đơn sau 2 giây để Admin thấy đơn mới
+                setTimeout(function () {
+                    window.location.reload();
+                }, 2000);
+            };
+
+            $.connection.hub.start().done(function () {
+                console.log("Admin Orders: Đã kết nối hệ thống Real-time thành công.");
+            });
+        }
+    });
+
+    // --- CÁC HÀM XỬ LÝ LỌC DỮ LIỆU & THAO TÁC CŨ GIỮ NGUYÊN ---
     function filterTable() {
         var searchCode = document.getElementById('filterOrderCode').value.toLowerCase();
         var searchTable = document.getElementById('filterTableCode').value.toLowerCase();
@@ -347,7 +411,6 @@
         .catch(err => { console.error(err); alert("Lỗi hệ thống!"); });
     }
 
-    // API MỚI CHO VIỆC CHỐT ĐƠN VÀ XUẤT EMAIL
     function confirmAdminPayment(orderId, orderNo) {
         Swal.fire({
             title: 'Xác nhận thanh toán?',

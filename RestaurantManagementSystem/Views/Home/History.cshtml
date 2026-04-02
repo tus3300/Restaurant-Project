@@ -93,13 +93,50 @@
                     <div class="flex flex-col gap-5">
                         @foreach (var order in Model.Orders)
                         {
-                            bool isPending = order.Status == OrderStatus.Pending;
-                            string statusColor = isPending ? "text-amber-600 bg-amber-50" : "text-emerald-600 bg-emerald-50";
-                            string statusText = isPending ? "Chờ thanh toán / Chờ bếp" : "Đã hoàn thành";
+                            string statusColor = "";
+                            string statusText = "";
+                            bool showPaymentBtn = false;
                             bool isDineIn = order.TableId != null;
                             string tableNameDisplay = isDineIn && order.Table != null ? $"Bàn {order.Table.TableNumber}" : "Mua mang về";
 
-                            // Dữ liệu JS cho Popup thanh toán
+                            // TRIỆT TIÊU LỖI LOGIC TRẠNG THÁI TẠI ĐÂY
+                            if (order.Status == OrderStatus.Pending)
+                            {
+                                statusColor = "text-amber-600 bg-amber-50 border border-amber-200";
+                                statusText = "⏳ Chờ xác nhận";
+                                showPaymentBtn = true;
+                            }
+                            else if (order.Status == OrderStatus.Confirmed)
+                            {
+                                statusColor = "text-blue-600 bg-blue-50 border border-blue-200";
+                                statusText = "✅ Đã xác nhận";
+                                showPaymentBtn = true;
+                            }
+                            else if (order.Status == OrderStatus.Preparing)
+                            {
+                                statusColor = "text-orange-600 bg-orange-50 border border-orange-200";
+                                statusText = "👨‍🍳 Đang chế biến";
+                                showPaymentBtn = true;
+                            }
+                            else if (order.Status == OrderStatus.Serving)
+                            {
+                                statusColor = "text-purple-600 bg-purple-50 border border-purple-200";
+                                statusText = "🍽 Đã phục vụ";
+                                showPaymentBtn = true;
+                            }
+                            else if (order.Status == OrderStatus.Completed)
+                            {
+                                statusColor = "text-emerald-600 bg-emerald-50 border border-emerald-200";
+                                statusText = "💲 Đã thanh toán";
+                                showPaymentBtn = false;
+                            }
+                            else
+                            {
+                                statusColor = "text-red-600 bg-red-50 border border-red-200";
+                                statusText = "❌ Đã hủy";
+                                showPaymentBtn = false;
+                            }
+
                             var itemsListForJson = order.OrderItems.Select(oi => new
                             {
                                 name = oi.Product?.ProductName ?? "Sản phẩm",
@@ -107,7 +144,6 @@
                                 price = (oi.UnitPrice * oi.Quantity).ToString("N0")
                             }).ToList();
                             string itemsJson = Newtonsoft.Json.JsonConvert.SerializeObject(itemsListForJson);
-
                             int totalItems = order.OrderItems.Sum(oi => oi.Quantity);
 
                             <div class="bg-white rounded-xl border border-gray-100 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
@@ -157,7 +193,7 @@
                                         <span class="text-xl font-bold text-[#e85d2a] ml-2">@order.TotalAmount.ToString("N0") ₫</span>
                                     </div>
 
-                                    @if (isPending)
+                                    @if (showPaymentBtn)
                                     {
                                         <button onclick="openPaymentModal(this)"
                                                 data-id="@order.OrderId"

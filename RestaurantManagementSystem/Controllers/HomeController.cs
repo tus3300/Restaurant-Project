@@ -1,6 +1,5 @@
 ﻿using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.Entities;
-using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.ViewModels;
 using System;
 using System.Collections.Generic;
@@ -186,8 +185,12 @@ namespace RestaurantManagementSystem.Controllers
                 if (user != null)
                 {
                     int currentTableId = Convert.ToInt32(Session["CurrentTableId"]);
+
                     var existingOrder = _db.Orders.Include(o => o.OrderItems.Select(oi => oi.Product))
-                        .FirstOrDefault(o => o.UserId == user.UserId && o.TableId == currentTableId && o.Status == OrderStatus.Pending);
+                        .FirstOrDefault(o => o.UserId == user.UserId &&
+                                             o.TableId == currentTableId &&
+                                             o.Status != OrderStatus.Completed &&
+                                             o.Status != OrderStatus.Cancelled);
 
                     if (existingOrder != null)
                     {
@@ -262,7 +265,7 @@ namespace RestaurantManagementSystem.Controllers
 
                 if (order == null) return Json(new { success = false, message = "Không tìm thấy đơn hàng!" });
 
-                if (order.Status == OrderStatus.Pending)
+                if (order.Status != OrderStatus.Completed && order.Status != OrderStatus.Cancelled)
                 {
                     order.Status = OrderStatus.Confirmed;
 
@@ -293,9 +296,9 @@ namespace RestaurantManagementSystem.Controllers
                     string tableInfo = order.Table != null ? $"Bàn {order.Table.TableNumber}" : "Mua mang về";
                     string emailBody = $@"
                         <div style='font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ddd; padding: 20px; border-radius: 10px;'>
-                            <h2 style='color: #e85d2a; text-align: center;'>Nhà Hàng T&T - Hóa Đơn Điện Tử</h2>
+                            <h2 style='color: #e85d2a; text-align: center;'>Nhà Hàng T&T - Yêu Cầu Thanh Toán</h2>
                             <p>Xin chào <strong>{user.FullName}</strong>,</p>
-                            <p>Cảm ơn bạn đã đặt món và thanh toán thành công.</p>
+                            <p>Hệ thống đã ghi nhận yêu cầu thanh toán chuyển khoản của bạn. Admin sẽ kiểm tra và xác nhận hóa đơn trong giây lát.</p>
                             <table style='width: 100%; border-collapse: collapse; margin-top: 15px;'>
                                 <tr style='background-color: #f9fafb; border-bottom: 2px solid #ddd;'>
                                     <th style='padding: 10px; text-align: left;'>Mã đơn:</th>
@@ -326,21 +329,24 @@ namespace RestaurantManagementSystem.Controllers
                     try
                     {
                         MailMessage mail = new MailMessage();
-                        mail.From = new MailAddress("no-reply@restaurant.com", "Nhà Hàng T&T");
+                        mail.From = new MailAddress("nvtu237@gmail.com", "Nhà Hàng T&T");
                         mail.To.Add(userEmail);
-                        mail.Subject = $"[Nhà Hàng T&T] Xác nhận thanh toán thành công đơn hàng #{order.OrderNumber}";
+                        mail.Subject = $"[Nhà Hàng T&T] Tiếp nhận yêu cầu thanh toán #{order.OrderNumber}";
                         mail.Body = emailBody;
                         mail.IsBodyHtml = true;
 
-                        SmtpClient smtp = new SmtpClient();
+                        SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
+                        smtp.EnableSsl = true;
+                        smtp.UseDefaultCredentials = false;
+                        smtp.Credentials = new NetworkCredential("nvtu237@gmail.com", "ehnrwpvncvozzjva");
                         smtp.Send(mail);
                     }
-                    catch (Exception mailEx) { return Json(new { success = true, message = "Lỗi gửi email: " + mailEx.Message }); }
+                    catch (Exception mailEx) { return Json(new { success = true, message = "Đã báo Admin kiểm tra tiền, nhưng lỗi gửi email: " + mailEx.Message }); }
 
-                    return Json(new { success = true, message = "Thanh toán thành công!" });
+                    return Json(new { success = true, message = "Đã gửi thông báo cho Admin xác nhận khoản tiền!" });
                 }
 
-                return Json(new { success = false, message = "Đơn hàng không hợp lệ." });
+                return Json(new { success = false, message = "Đơn hàng không hợp lệ hoặc đã thanh toán." });
             }
             catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
         }
@@ -457,12 +463,17 @@ namespace RestaurantManagementSystem.Controllers
                 var user = _db.ApplicationUsers.FirstOrDefault(u => u.Email == userEmail);
 
                 int? currentTableId = Session["CurrentTableId"] != null ? Convert.ToInt32(Session["CurrentTableId"]) : (int?)null;
-                DateTime? reservationTime = Session["CurrentReservationTime"] != null ? Convert.ToDateTime(Session["CurrentReservationTime"]) : (DateTime?)null;
 
-                var existingOrder = _db.Orders.FirstOrDefault(o =>
-                    o.UserId == user.UserId &&
-                    o.TableId == currentTableId &&
-                    o.Status == OrderStatus.Pending);
+                Order existingOrder = null;
+
+                if (currentTableId != null)
+                {
+                    existingOrder = _db.Orders.FirstOrDefault(o =>
+                        o.UserId == user.UserId &&
+                        o.TableId == currentTableId &&
+                        o.Status != OrderStatus.Completed &&
+                        o.Status != OrderStatus.Cancelled);
+                }
 
                 if (existingOrder != null)
                 {
@@ -489,8 +500,10 @@ namespace RestaurantManagementSystem.Controllers
                         }
                     }
 
-                    existingOrder.Subtotal += cart.Sum(c => c.TotalPrice);
-                    existingOrder.TotalAmount += cart.Sum(c => c.TotalPrice);
+                    existingOrder.Subtotal = (existingOrder.Subtotal) + cart.Sum(c => c.TotalPrice);
+                    existingOrder.TotalAmount = (existingOrder.TotalAmount) + cart.Sum(c => c.TotalPrice);
+
+                    existingOrder.Status = OrderStatus.Pending;
                 }
                 else
                 {
@@ -499,7 +512,7 @@ namespace RestaurantManagementSystem.Controllers
                         OrderNumber = "ORD" + DateTime.Now.ToString("yyyyMMddHHmmss"),
                         UserId = user.UserId,
                         TableId = currentTableId,
-                        OrderDate = reservationTime ?? DateTime.Now,
+                        OrderDate = DateTime.Now,
                         Status = OrderStatus.Pending,
                         CreatedAt = DateTime.Now,
                         Subtotal = cart.Sum(c => c.TotalPrice),
@@ -532,7 +545,16 @@ namespace RestaurantManagementSystem.Controllers
 
                 return Json(new { success = true, redirectUrl = Url.Action("History", "Home") });
             }
-            catch (Exception ex) { return Json(new { success = false, message = ex.Message }); }
+            catch (System.Data.Entity.Validation.DbEntityValidationException dbEx)
+            {
+                string errorMsgs = string.Join("; ", dbEx.EntityValidationErrors.SelectMany(x => x.ValidationErrors).Select(x => "Cột " + x.PropertyName + ": " + x.ErrorMessage));
+                return Json(new { success = false, message = "DB TỪ CHỐI LƯU: " + errorMsgs });
+            }
+            catch (Exception ex)
+            {
+                string errorMsg = ex.InnerException != null ? (ex.InnerException.InnerException != null ? ex.InnerException.InnerException.Message : ex.InnerException.Message) : ex.Message;
+                return Json(new { success = false, message = "LỖI HỆ THỐNG: " + errorMsg });
+            }
         }
 
         public ActionResult History()

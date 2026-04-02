@@ -1,7 +1,6 @@
 ﻿using RestaurantManagementSystem.Models;
 using RestaurantManagementSystem.Models.Entities;
 using RestaurantManagementSystem.Models.ViewModels;
-using RestaurantManagementSystem.Models;
 using System;
 using System.Linq;
 using System.Web.Mvc;
@@ -38,6 +37,22 @@ namespace RestaurantManagementSystem.Controllers
             viewModel.CompletedOrders = viewModel.Orders.Count(o => o.Status == OrderStatus.Completed);
 
             return View(viewModel);
+        }
+
+        [HttpGet]
+        public JsonResult GetPendingAlerts()
+        {
+            try
+            {
+                int pendingOrders = _db.Orders.Count(o => o.Status == OrderStatus.Pending);
+                int pendingReservations = _db.Reservations.Count(r => r.Status == ReservationStatus.Pending);
+
+                return Json(new { success = true, orders = pendingOrders, reservations = pendingReservations }, JsonRequestBehavior.AllowGet);
+            }
+            catch (Exception ex)
+            {
+                return Json(new { success = false, message = ex.Message }, JsonRequestBehavior.AllowGet);
+            }
         }
 
         [HttpPost]
@@ -131,7 +146,6 @@ namespace RestaurantManagementSystem.Controllers
                     hubContext.Clients.All.updateAdminData();
                     hubContext.Clients.All.updateCustomerData();
 
-                    // --- PHẦN XỬ LÝ EMAIL CHI TIẾT ---
                     if (order.User != null && !string.IsNullOrEmpty(order.User.Email))
                     {
                         string tableInfo = order.Table != null ? $"Bàn {order.Table.TableNumber}" : "Mua mang về";
@@ -171,24 +185,21 @@ namespace RestaurantManagementSystem.Controllers
                         {
                             MailMessage mail = new MailMessage();
                             mail.From = new MailAddress("nvtu237@gmail.com", "Nhà Hàng T&T");
-                            mail.To.Add("dieplientu3300@gmail.com");
+                            mail.To.Add(order.User.Email);
                             mail.Subject = $"[Nhà Hàng T&T] Hóa đơn điện tử - Đơn hàng #{order.OrderNumber}";
                             mail.Body = emailBody;
                             mail.IsBodyHtml = true;
 
-                            // CẤU HÌNH CỨNG SMTP ĐỂ HIỂN THỊ LỖI RÕ RÀNG NHẤT
                             SmtpClient smtp = new SmtpClient("smtp.gmail.com", 587);
                             smtp.EnableSsl = true;
                             smtp.UseDefaultCredentials = false;
 
-                            // Gắn thẳng mật khẩu ứng dụng 16 ký tự của bạn vào đây (KHÔNG CÓ DẤU CÁCH)
                             smtp.Credentials = new NetworkCredential("nvtu237@gmail.com", "ehnrwpvncvozzjva");
 
                             smtp.Send(mail);
                         }
                         catch (SmtpException smtpEx)
                         {
-                            // Nếu lỗi Google -> Quăng mẻ lỗi này ra UI
                             return Json(new { success = false, message = "Thanh toán OK trong Database. Nhưng LỖI SMTP GOOGLE: " + smtpEx.Message });
                         }
                         catch (Exception mailEx)
